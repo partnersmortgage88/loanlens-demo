@@ -8,8 +8,176 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDEyMDAiPjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjEyMDAiIHJ4PSIxODAiIGZpbGw9IiNGRkZGRkYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDAsIDEwMCkgc2NhbGUoMC44MzMpIj48cGF0aCBmaWxsPSIjMDA4MThCIiBkPSJNNTk2LjY2MiAxNDQuMzg5YzM0Ljk5OC0zLjE3MiA2MS42MzMgMTIuNDk2IDkyLjI2NCAyNi40NDdsOTIuNjQ2IDQyLjY1OSAxNDguMjk4IDY3Ljc3MWMyNC4yMzEgMTEuMTEyIDU1Ljg4NyAyMy45MTIgNzcuNTMgMzguMjU4IDEzLjMzIDguODM5IDI0LjcyIDMzLjQ0NCAyNS43NCA0OS4zNTMgMS43OCAyNy42MjguOTUgNTkuNTUxLjkzIDg3LjczbC0uMDQgMTcyLjAwMi0uMDEgMjMyLjIyOC4wOSA3MC4zMjZjLjEzIDMzLjc2NiA3LjYzIDg1LjA1Ny0zOC4xNzkgOTAuMDU3LTE1LjQ4NiAxLjY5LTI5LjY2OSAxLjE1LTQ1LjIxMiAxLjEzbC03NC4zMDktLjAyLTI4NS43MTEtLjAzLTg2LjQ1LjAxYy0xNC44NjEuMDEtMzguMTQzLS41NS01Mi4zNSAxLjA3bC0uMDQ2LTE2NS43MDdjMTkuNTczIDEuNTc3IDUwLjE0OS42OTcgNzAuNzAxLjdsMTI3LjQxNS0uMDE5IDEyMS4xNTIuMDQ0YzIxLjU2NS4wMTMgNDMuNDI0LjUwMiA2NC45MDMtLjQ0MiAxOC42OTUtLjgyMiAzMi44MDMtMTUuMzE3IDM0LjQyNy0zMy43MjIgMS44NzItMjEuMjIxIDEuMzk2LTQyLjE3NiAxLjM3LTYzLjQxOGwtLjA1OC05Ni43OTkuMDM4LTExMy40MzdjLjAyNy0yNC42ODEuNzYzLTU1LjM0Ny0xLjYwNS03OS41NjctMTIuMDc2LTQ1Ljk5My0zNy41NjUtNDkuNzc1LTc2Ljg4OC02Ny43OTlsLTcyLjM2LTMzLjA5Ny01NC4wMTktMjQuODQ4Yy05LjUzMS00LjM4My0yMi45NDgtMTAuOTg5LTMyLjQ5Ni0xNC4zNjRhOTYuMiA5Ni4yIDAgMCAwLTMzLjQ5OC01LjU3MmMtMjUuMDc4LjM4OC00Mi45MDcgMTAuNTE5LTY1LjM1MyAyMC4zOTJsLTY0LjY0NCAyOC4zNTYtNzEuNjc0IDMxLjA0OWMtMTIuNTQxIDUuNDAzLTMwLjU1OCAxMi41OTItNDIuMTE5IDE4LjcwMmE3OC42IDc4LjYgMCAwIDAtMTkuNzQxIDE0Ljk2MmMtOS41NDUgMTAuMDYyLTEzLjk4IDE5LjI3My0xNC43MjUgMzIuODY0LTEuMTkyIDIxLjcyOC0uNjU1IDQ1LjM0My0uNjU3IDY3LjE2M2wtLjAxMSAxMzEuNzc3LjAwMSAyMzAuMDA5Yy4wMDQgMzkuMzUzLS45NjYgODMuNDI2LjI3NCAxMjIuNDkzLTQyLjEyNC0yLjctODYuMDAyIDEuNTItMTI4LjA1NC0xLjYyLTIxLjI0MS0xLjU5LTM0LjA5My0yMi42ODItMzUuMTc5LTQyLjc2OC0xLjgxNC0zMy41NDMtLjk0OS02Ny45NjYtLjk0Ny0xMDEuODM2bC0uMDE4LTE5Ni4zMjUtLjA0Mi0yMDQuMjU5LjAwOS02My4wMzljLjAyNC0zOS40OC0yLjk4MS03OS4zNzkgMzkuMDM5LTEwMC44NzcgMTcuNTAzLTguOTU0IDM1LjkzNi0xNi4xOSA1My45NjMtMjQuMDUzbDEwNi41NTktNDYuMzQgMTM2LjczOS01OS42MTZjMjkuNDI4LTEyLjg0NiA3MS4xNjQtMzQuODQ5IDEwMi4zMDctMzcuOTc4Ii8+PHBhdGggZmlsbD0iIzhEODA3QSIgZD0iTTU5NS42NDUgNDUxLjIyYzEuNjkxLS4xMjkgMy4zODMtLjE3OSA1LjA3OC0uMjI5IDYuNjMxLS4xOTcgMTMuNDIxLS40MjYgMTkuODQxIDEuNTMxIDE0LjYzMiA0LjQ2MSAxMTQuMTY0IDQ5LjAxNSAxMjMuMzUyIDU3Ljg2NCAxMC4xODMgOS44MDggMTEuMzU4IDIxLjYyIDExLjY1NyAzNS4wNTEuODYzIDM4LjczMy0uMTIxIDc3LjY5Ny0uMDUzIDExNi40Ni4wMzIgMTguNjUxIDIuMDA3IDQ4LjQ2MS0uNDk2IDY1Ljk1NC0uNjUgNC41MzctMi41ODQgOC41NTUtNS44MTEgMTEuODM3LTMuNTU2IDMuNjE1LTcuMzU5IDUuMzA4LTEyLjI4MiA2LjIzNS0xNC41MzMgMi43MzYtMzAuODk0IDEuMjY2LTQ1LjcxMyAxLjI1MmwtNzguNzE4LS4wOTMtODguNjkyLjA5N2MtMTYuMjUuMDI5LTMyLjM5My4yMTYtNDguNjU4LS4zMTEtMjAuODc2LS42NzctMjUuNzk1LTEyLjk0Mi0yNS40NDQtMzEuODg1LjEyLTYuNDg4LS4wNDEtMTMuOTU5LS4wNDUtMjAuNDlsLjAyMy02MS45OTMtLjA0Mi02NC4zMDljLjAwNy0yNS43MjUtNS4yMzktNTEuMDcxIDIyLjI3OC02NC4yMTMgMzEuNDI2LTE1LjAwOSA2My43MTktMjguMDc5IDk1LjU1OS00Mi4yMDcgOC40NS0zLjc1IDE5LjMzMi04LjUgMjguMTY2LTEwLjU1MSIvPjwvZz48L3N2Zz4="><link rel="icon" type="image/png" sizes="256x256" href="data:image/png;base64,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"><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAC3ElEQVRYhcWXS0hUURjHf+deR02LopfJoKaWjhkYaokVGthCiGrRA3ETlFCraBG1iiBoVUGbaOGiRUVGkj0I2gS28JUlUmQ2+cq06aXllF4dc74Wpo00d7rXafS/u/d7/S73nO87BwARUSJSISLPRMSQyGlERB6LSClT+l38WgSLmukkgBKRCqCSuZcA25WIPAXy5gEA4JESEQOInSeAES2c4t4xHx+HR8IBiIuaTVRTv4fzDc3cbe9g3O+nOCWJ44X57MhIR9nMpURErDiO+/3cfuXmYtMzGvs8QX2yVyzn+OZ8ytdnEa3r/wdgwDCobHnOpeZW+rzfLSV1LlrI0YJcDuflsDgmZnYAnh/DnK6t49rzNoyfP4MGxzsc6JrCO+YLal8UHc2R/BxOF28m3uGwB7Crqob77s6gQRtWreRYQR5l613oSlH9ys25+mZaPB+D+p8qKuTMti1BbaaL8O2Qd8azrhS7XWs4uimX4pSkGbaybBdl2S4edfdyoaGZhx3dBH5Vz7chszLmAIGKczioP1hOTsKKGe8HPn/C5xsj0TkJVJKaTElqMrfaXrO/+v60X6hVZglgzdIlM4p3udtpaayjt7sLgERnEhu3FpGemYVSir3rMnFoDxj3+wFQIfamZgUgML67w82dG1eniwN4+t9x7+Z1Xra2TPtHaZZSWwMIlG901NQ2NmrYTWcfwFLXiiRAaNltxLMA0EO0WKXZB7A9jNIyXOw7cAjx//0zEpzOyAPouk7S6rR/+k1Ym3H2Ab6MGLR++BTSxz34Fd/ERHgAZkOyse89O6tqLCX/k8vcZroIA2O0UK3MCkCIzWsKEDjHVZgAoc4EpuP4zeBXHr/twy/CsgWx7MnKAKB3yMvDzh7LxWN0nR1r01get8AewFxJA8I61oYpQwMa5xHghQac5f/PGKu6DICInJjzq6nIFRH5s71EpFREamXyCh0pGSLyREQOTBX/BTqyuyTXKAEGAAAAAElFTkSuQmCC"><link rel="shortcut icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAC3ElEQVRYhcWXS0hUURjHf+deR02LopfJoKaWjhkYaokVGthCiGrRA3ETlFCraBG1iiBoVUGbaOGiRUVGkj0I2gS28JUlUmQ2+cq06aXllF4dc74Wpo00d7rXafS/u/d7/S73nO87BwARUSJSISLPRMSQyGlERB6LSClT+l38WgSLmukkgBKRCqCSuZcA25WIPAXy5gEA4JESEQOInSeAES2c4t4xHx+HR8IBiIuaTVRTv4fzDc3cbe9g3O+nOCWJ44X57MhIR9nMpURErDiO+/3cfuXmYtMzGvs8QX2yVyzn+OZ8ytdnEa3r/wdgwDCobHnOpeZW+rzfLSV1LlrI0YJcDuflsDgmZnYAnh/DnK6t49rzNoyfP4MGxzsc6JrCO+YLal8UHc2R/BxOF28m3uGwB7Krqob77s6gQRtWreRYQR5l613oSlH9ys25+mZaPB+D+p8qKuTMti1BbaaL8O2Qd8azrhS7XWs4uimX4pSkGbaybBdl2S4edfdyoaGZhx3dBH5Vz7chszLmAIGKczioP1hOTsKKGe8HPn/C5xsj0TkJVJKaTElqMrfaXrO/+v60X6hVZglgzdIlM4p3udtpaayjt7sLgERnEhu3FpGemYVSir3rMnFoDxj3+wFQIfamZgUgML67w82dG1eniwN4+t9x7+Z1Xra2TPtHaZZSWwMIlG901NQ2NmrYTWcfwFLXiiRAaNltxLMA0EO0WKXZB7A9jNIyXOw7cAjx//0zEpzOyAPouk7S6rR/+k1Ym3H2Ab6MGLR++BTSxz34Fd/ERHgAZkOyse89O6tqLCX/k8vcZroIA2O0UK3MCkCIzWsKEDjHVZgAoc4EpuP4zeBXHr/twy/CsgWx7MnKAKB3yMvDzh7LxWN0nR1r01get8AewFxJA8I61oYpQwMa5xHghQac5f/PGKu6DICInJjzq6nIFRH5s71EpFREamXyCh0pGSLyREQOTBX/BTqyuyTXKAEGAAAAAElFTkSuQmCC"><link rel="apple-touch-icon" sizes="256x256" href="data:image/png;base64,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.eEAt8AAB9BJREFUf+0EwFcWVrguoU/efvMgm6rXsGtbHa1nmWwzcPAQZpbNpWROOQMGhvdeeR+/bAqThg6m4Uiz61LSmgKgn8YMHMDsURe5LuO8rI1Tv3MHG9dW0dTYcN7HtzQfZfXLK1iz8iUmTpnGnMoFjJ80OYBK+yZiDDfOmsE/rFztupS0pgDop+Ki4a5LOKf2tjZ21G2mpuoVjhzq+/nzeDxO/c7t1O/cTtHIUZRWzKe4dDZZWeG5Cu7aaZcqABKkAOinYSFdpOPo4UNsXFdF3caad47vE/XWwQOseOY/Wf3yC5TOncfsygXkh+DGmbNGFhE1xtvlx4KgAOinUF0Pbi2N9bvYsLaKxt27IEUX2J48cYKqlS9Rveq/KS6dw9yFlzNkmLueUMQYhubnebPakAsKgH4Kw33iYrEY22o3smHNKg6/HdyFM7FYB5tr1rFlw3qmzSihcvESRlx0YbcdS7bBubkKgAS4fxenKZcX+LSePEHdxho2rq3ieIu7BVGtjbOjbjM76jYzftJkFi29itFjxwdaQ6h6YmlIAdBP0UjwZ4OPHHqbmqpVbKvdSCzWEfj+z2VfQz37GuoZP3EylYuXMH5iMPMj8kLQE0tn+uv1kwlwOshrexupqXqFhld3EPb7uOzbU8++PfWMmzCJy6+6mtFjxqV0fy56YmGfKNUXCoAQO95yjJeee5rdO7a5LqXPmhob+PVjy7ls5iyWXPPhlJ01SPeVk13TXy+kWpqP8uSPl6dl4/8zy/YttTz5+HLa21JzR2EXh2I+UQD0k03xWrbP/fY/ONac/mvoQ9fYxZ+ef9Z1GXIGCoB+SuWheFPjHvbva0zdDhzYvrmW1pMnXJchp/EiAFwMyqSyB7Bn146UbduVzs4YTY17kr7dsA+Khp0XAeDiTZDKXR56K5yr4SYqFZOV4mr/CfEiAHzrAZxoaUnZtl061Rru9f4zkRcB4KIHkMp5APF4etwhp6862pM/eSnVg7Fn4tN5By8CwLcegL/8+Jv58Vt08SIAfOsBRDy9kUgqXiYXY4DqAUhKRSN+BoBfn51+UACEUCTq58uiU3bh4+c7TUJJ7T98FAASICVA2HgRAD5dnuk1tf/Q8SIAJD3o1Gn4KAAkOBoECB0FQCj5eUij5h8+CgAJTCpiTYcViVEASGCM0dstbPSKSHD8PLJJawoACZASIGwUACHk67SGVPxeQS7P7iMFQAj5erYsFRO2NAiYGAWABEif1mGjAJDA+Hpok84UABIgJUDYKABCyNdPSl9/r3TmRQD49r7ydRBQC4KEjxcBIOmhszPuugQ5jRcBoM+V9ODrcufpzIsA8O0QwFfxzuQHgCYCJcaLAJD00JmCANBEoMQoACQw8bjGAMJGASDB0VmA0FEASHBSMBFAYwCJUQCEkK8TZjz9tdKaAiCEIhE/X5as7GzXJchp/HynpbncvHzXJaREXkGB6xLkNAqAEMr3tKEUFBS6LkFOowAIobETJrkuISXGTZyc9G36Ol4SFAVACE0tnsHI0WNcl5FU02bMZNyEia7LkNNkuS5A3isSiXL9TbdQtfJFdm3bSsuxZtcl9Us0GmXYiIsoLp1D2fwFrsuRM1AAhFRuXh5LPvghlnzwQ8RiMWKxjjM+rqO9vd9z7E0kQk5ubtK2197ejrVxcnPziGZlUThgoG7cGnIKgDSQlZVFVtaZX6q8JJ8xSPb2JNw0BiBpTTMBE6MAEMlgCgBJaxpiSIwCQNKa2n9ivAgAjTSL9I8XAaDVZjOXXvnEeBEA6gFkrrjCPyFeBIBkrg4tNZ4QBYCktVOxmOsS0poCQNLayQ4FQCIUAJLWmtvaXJeQ1hQAktYOt55yXUJaUwBI2nq95bjGABKkAJC0tWLPXtclpD0FgKSlTmv53poa12WkPQWApKVvrVzNpgNvui4j7WlBEEkr7Z2d/N3Lq/iX1etcl+IFBUAIvXH8BK+3HGdQbg5REyE7GmFAzp9vqnGivYP2DJkBF4vHaWlv53DrKVY37eeJ2q00Hk3PNRLDSAEQQs/X7+Hm3/3RdRmSAbwYA9DVgCL940UAiEj/KABE+sin/qYXAaBrwkX6x4sAUPOXIPk05uRHAHj0gkj4+bQClR8B4LqAJNPNLsLNpw8cLwLAxRhAKj8ErHeRJmHlRQC4SORUfkqrBxBuPsWzHwHgYJ+RFHYB1AOQoHgRAC54NA4kGUwB0E86BMhcGgQUImqjGcuniWdeBICLtujTuWDpm1jcn0uxvQiAVA7IhWmfEg5tnZ2uS0gaLwIgOxoNfJ9q/pnLp8VYvAiAnGjwv4YOATJXpw4BwiU3GvzCRjoEyFw+vfZeBEB+tlY2k+D49H7zIgB6L5gZFH8+A6SvhubluS4habwIgCF5ua5LSCqPepjeKcjOZnhBvusyksaLAJg4ZLDrEiRDTB8xzKvenxcBUDlmNHlZwR6X+TQbTC7c+8aPdV1CUnkRAIXZ2Vw3/dJA96kAyEw3lEx3XUJSeREAAN9YvIDsSHC/TqcCIONcPXkClWNGuy4jqbwJgOKi4fzz+98X2P46PJoNJuc3srCAH374atdlJJ03AQBw74K5/L/3v4+sAHoCHXF/5oPLuVWOGc0rN3+GSwYPcl1K0vkzo6Hb1xZV8pGpk/m39ZtY1bSft0+20tLWTnNbW5+3FTGG3GiU1ljsPT9riykAfDQ4N5fBebmMGTiA0pFFfGzapXzw0olejfz3ZqxPqxucR0c8zvH29jP+LCcapTD7/BOKTsVinOyIEbeWESk6H3z0VBsnOjoYmJPDoNyclOxDBLAZFQAi8i7WqzEAEekbBYBIBlMAiGQwBYBIBlMAiGQwBYBIBlMAiGQwBYBIBlMAiGQwBYBIBlMAiGQwBYBIBosAuhhIJDPZCHDcdRUi4sSJCHDUdRUi4kSLAkAkc7VEgAbXVYiIE0cjQJ3rKkTEid0KAJHMtTMCrHVdhYg4sTNijNkDvOq6EhEJ3JaemYB/dFqGiATtILCjJwCedVmJiATuJWPMO8uCrwD2uaxGRAL1EnRfDGSMiQM/dVqOiASlE3gG3n014OOAbnkr4r8XjDEHoFcAGGMagd+4qkhEAvOznn+866an1toSoBatEyDiqyPAWGPMSTitoRtj6oCnXFQlIoF4uKfxA++97bm1djpdvQDdl1rEL8eBCcaYQz3feE9X3xizA/hekFWJSCB+0Lvxwxl6AADW2gJgKzAhgKJEJPUOAdNOD4AzDvZ1HyPcidYLFPHFl09v/HCO0X5jzDPAIyktSUSCsIqzTPQ74yFAD2ttHl2XC89KQVEiknotwFxjzBmv+D3n+X5jzCngL9G6gSLp6nNna/xwARN+us8KXAe0J7MqEUm5HxpjfnWuB5zzEKA3a+0twI8TLklEgrASuKa7F39WFzzl1xjzOPDNRKsSkZSrBT52vsYPfegB9LDW/l/g2/2pSkRSrh5YbIx540Ie3OeLfowx9wH/u6/PE5GUq6UPjR/60QPoYa39NF1rCOT3dxsikjQr6er2N/flSf2+7NcY8yTwfuBAf7chIknxI7oG/PrU+CGBHkAPa+044JfA4kS3JSJ90kLXef5znuo7l4QX/jDGNAFLgK8A5x11FJGkeIWuGX79bvyQhB5Ab9baGcByYFEytysi73gT+BrwU2NMwhfrJXXpL2PMVroOBT5J1+kIEUmO48D9wHRjzBPJaPyQ5B5Ab9baHOBW4C5gSqr2I+K5o8BDwENnupw3USkLgB7W2ghwDV3rC1yNFhwVOZ9O4L+AXwD/2XsNv2RLeQD0Zq29CPgI8FHgKqAgyP2LhNgB4GW67tjzTM+6/akWaAD01r3WQAlQ2v1VDAwHhvT6EvHFMbqO448Dh4EGYDtdd+auM8Zsc1HU/wB+OTVDT7Bf2wAAAABJRU5ErkJggg==">
-<script src="https://partnersmortgage88.github.io/pm-auth/pm-auth.js"></script>
+<meta name="color-scheme" content="light">
+<script>
+/* ── Artifact runtime bridge ──────────────────────────────────────────
+   Replaces three things the hosted page can't reach from a claude.ai
+   artifact: pm-auth.js (GitHub Pages), the pm-gateway Anthropic proxy,
+   and <a download> saves. Signed-in cloud save now uses the artifact db
+   (per-person, private); AI extraction uses the viewer's Claude via
+   `sample`; downloads go through the `downloads` capability.
+   ──────────────────────────────────────────────────────────────────── */
+(function () {
+  var hasRuntime = !!(window.claude && window.claude.use);
+  function use(name) { return hasRuntime ? window.claude.use(name).catch(function () { return null; }) : Promise.resolve(null); }
+
+  // ---------- PMAuth shim (db + user) ----------
+  var _user = null, _db = null, _uid = null, _ready = null;
+  function keyToId(k) { return String(k).replace(/[^A-Za-z0-9_\-.~@+]/g, function (c) { return '_' + c.charCodeAt(0).toString(16) + '_'; }); }
+  function coll() { return _db.collection('data/users/' + _uid); }
+  function boot() {
+    if (_ready) return _ready;
+    _ready = Promise.all([use('user'), use('db')]).then(function (r) {
+      var u = r[0]; _db = r[1];
+      if (!u || !_db) return null;
+      return u.me().then(function (me) {
+        if (!me || !me.id) return null;
+        _uid = me.id;
+        _user = { uid: me.id, email: me.email || '', displayName: me.name || '' };
+        return _user;
+      });
+    }).catch(function (e) { console.warn('[artifact] auth unavailable', e); return null; });
+    return _ready;
+  }
+  window.PMAuth = {
+    init: function (opts) {
+      boot().then(function (u) {
+        if (u && opts && typeof opts.onReady === 'function') opts.onReady(u);
+        else if (!u) console.info('[artifact] cloud save unavailable; saving to this browser only');
+      });
+    },
+    onChange: function () {},
+    user: function () { return _user; },
+    save: function (key, data) { return coll().doc(keyToId(key)).set({ k: String(key), v: data }); },
+    remove: function (key) { return coll().doc(keyToId(key)).delete(); },
+    list: function () {
+      return coll().get().then(function (snap) {
+        return snap.docs.filter(function (d) { return d.exists && d.id !== '__profile'; }).map(function (d) {
+          var b = d.data() || {}; return { key: b.k, data: b.v };
+        });
+      });
+    },
+    getProfile: function () {
+      return coll().doc('__profile').get().then(function (s) { return s.exists ? ((s.data() || {}).v || null) : null; });
+    },
+    saveProfile: function (obj) {
+      var ref = coll().doc('__profile');
+      return ref.get().then(function (s) {
+        var cur = (s.exists && (s.data() || {}).v) || {};
+        var merged = {}; var k;
+        for (k in cur) merged[k] = cur[k];
+        for (k in obj) merged[k] = obj[k];
+        return ref.set({ k: '__profile', v: merged });
+      });
+    }
+  };
+
+  // ---------- Anthropic gateway → sample ----------
+  function b64ToBlob(b64, type) {
+    var bin = atob(b64), n = bin.length, arr = new Uint8Array(n);
+    for (var i = 0; i < n; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: type });
+  }
+  function pdfToParts(b64, maxImages) {
+    if (typeof pdfjsLib === 'undefined') return Promise.resolve({ text: '', images: [] });
+    try { pdfjsLib.GlobalWorkerOptions.workerSrc = ''; } catch (e) {}
+    var bytes = b64ToBlob(b64, 'application/pdf');
+    return bytes.arrayBuffer().then(function (buf) { return pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise; })
+      .then(function (pdf) {
+        var pages = Math.min(pdf.numPages, 30), texts = [], chain = Promise.resolve();
+        for (var p = 1; p <= pages; p++) (function (p) {
+          chain = chain.then(function () { return pdf.getPage(p); }).then(function (pg) {
+            return pg.getTextContent().then(function (tc) { texts.push('[Page ' + p + ']\n' + tc.items.map(function (i) { return i.str; }).join(' ')); });
+          });
+        })(p);
+        return chain.then(function () {
+          var text = texts.join('\n\n');
+          // Scanned PDF (little text): send rendered pages as images instead.
+          if (text.replace(/\[Page \d+\]|\s/g, '').length > 200 || !maxImages) return { text: text, images: [] };
+          var imgs = [], c2 = Promise.resolve();
+          for (var q = 1; q <= Math.min(pdf.numPages, maxImages); q++) (function (q) {
+            c2 = c2.then(function () { return pdf.getPage(q); }).then(function (pg) {
+              var vp = pg.getViewport({ scale: 1.6 }), cv = document.createElement('canvas');
+              cv.width = vp.width; cv.height = vp.height;
+              return pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise.then(function () {
+                return new Promise(function (res) { cv.toBlob(function (b) { if (b) imgs.push(b); res(); }, 'image/jpeg', 0.85); });
+              });
+            });
+          })(q);
+          return c2.then(function () { return { text: '', images: imgs }; });
+        });
+      });
+  }
+  function fakeResponse(status, obj) {
+    var s = JSON.stringify(obj);
+    return { ok: status < 400, status: status, text: function () { return Promise.resolve(s); }, json: function () { return Promise.resolve(JSON.parse(s)); } };
+  }
+  window.pmSampleLimits = function () { return use('sample').then(function (s) { return s ? s.limits().catch(function () { return null; }) : null; }); };
+  window.pmClaudeGateway = function (rawBody) {
+    var body; try { body = JSON.parse(rawBody); } catch (e) { return Promise.resolve(fakeResponse(400, { error: { message: 'Bad request body' } })); }
+    return use('sample').then(function (sample) {
+      if (!sample) return fakeResponse(503, { error: { message: 'AI extraction is not available in this view. Open the artifact in Claude to use it.' } });
+      return sample.limits().catch(function () { return {}; }).then(function (lim) {
+        var maxImg = (lim && lim.images && lim.images.maxCount) || 0;
+        var msg = (body.messages || [])[(body.messages || []).length - 1] || {};
+        var parts = typeof msg.content === 'string' ? [{ type: 'text', text: msg.content }] : (msg.content || []);
+        var texts = [], images = [], jobs = [];
+        parts.forEach(function (p) {
+          if (p.type === 'text') texts.push(p.text);
+          else if (p.type === 'image' && p.source) images.push(b64ToBlob(p.source.data, p.source.media_type));
+          else if (p.type === 'document' && p.source) jobs.push(pdfToParts(p.source.data, maxImg).then(function (r) {
+            if (r.text) texts.unshift('--- DOCUMENT TEXT (extracted from PDF) ---\n' + r.text.slice(0, 60000) + '\n--- END DOCUMENT ---');
+            images = images.concat(r.images);
+          }));
+        });
+        return Promise.all(jobs).then(function () {
+          if (images.length && !maxImg) return fakeResponse(400, { error: { message: 'Image reading is not enabled in this view.' } });
+          images = images.slice(0, maxImg || 0);
+          var opts = { modelTier: 'default' };
+          if (images.length) opts.images = images;
+          return sample(texts.join('\n\n'), opts).then(function (r) {
+            return fakeResponse(200, { content: [{ type: 'text', text: r.text || '' }] });
+          });
+        });
+      });
+    }).catch(function (e) {
+      var code = (e && e.code) || '';
+      var m = code === 'not_granted' ? 'Claude access was declined for this page.'
+            : code === 'rate_limited' ? 'Too many requests. Wait a moment and try again.'
+            : (e && e.message) || 'AI request failed';
+      return fakeResponse(400, { error: { message: m, type: code } });
+    });
+  };
+
+  // ---------- <a download> → downloads capability ----------
+  var blobs = new Map();
+  var origCreate = URL.createObjectURL.bind(URL);
+  URL.createObjectURL = function (obj) { var u = origCreate(obj); try { if (obj instanceof Blob) blobs.set(u, obj); } catch (e) {} return u; };
+  var origClick = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () {
+    var href = this.getAttribute('href') || '';
+    if (this.hasAttribute('download') && (href.indexOf('blob:') === 0 || href.indexOf('data:') === 0)) {
+      var name = this.getAttribute('download') || 'download';
+      var data = blobs.get(href);
+      if (!data && href.indexOf('data:') === 0) {
+        var m = href.match(/^data:([^;,]*)(;base64)?,(.*)$/);
+        if (m) data = m[2] ? b64ToBlob(m[3], m[1] || 'application/octet-stream') : new Blob([decodeURIComponent(m[3])], { type: m[1] || 'text/plain' });
+      }
+      if (data) {
+        use('downloads').then(function (d) {
+          if (!d) { if (window.showToast) showToast('Downloads are not available in this view', '\u26A0'); return; }
+          return d.save({ filename: name, data: data });
+        }).catch(function (e) { if (e && e.code !== 'declined' && window.showToast) showToast('Download failed: ' + (e.message || e.code), '\u26A0'); });
+        return;
+      }
+    }
+    return origClick.call(this);
+  };
+})();
+</script>
+
 <style>
 :root {
   --teal: #00818D;
@@ -1684,6 +1852,7 @@ input:focus, select:focus, textarea:focus{
 }
 
 /* ─── Debt card (one per debt) ─── */
+.debt-row-new{box-shadow:0 0 0 2px var(--teal),0 4px 14px rgba(0,129,139,.18)!important;transition:box-shadow .4s}
 .debt-row-card{
   background:var(--surface);
   border:1px solid var(--line);
@@ -2872,11 +3041,34 @@ input:focus, select:focus, textarea:focus{
       <div class="fgroup"><label class="flabel">Remaining Term (months)</label><input class="finput" type="number" step="1" id="sl-first-rem" placeholder="e.g. 284" oninput="slSyncSetup()"></div>
       <div class="fgroup"><label class="flabel">Monthly Gross Income (optional)</label><div class="finput-pfx"><span class="pfx">$</span><input class="finput money-input" type="text" inputmode="numeric" id="sl-income" placeholder="12,500" oninput="slSyncSetup()"></div></div>
     </div>
+    <div id="sl-second-home"><div id="sl-second-block" style="margin:0 0 16px;padding:14px 16px;border:1px solid var(--gray-200);border-radius:var(--radius);background:#fff">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-family:var(--font-h);font-size:12px;font-weight:700;color:var(--navy)"><input type="checkbox" id="sl-second-has" style="accent-color:var(--teal);width:15px;height:15px" onchange="slSyncSetup()"> Existing 2nd lien on the property (HELOC or 2nd mortgage)</label>
+      <div id="sl-second-fields" style="display:none;margin-top:12px">
+        <div class="form-grid fg-auto">
+          <div class="fgroup"><label class="flabel">2nd Lien Type</label><select class="finput" id="sl-second-type" onchange="slSyncSetup()"><option value="heloc">HELOC</option><option value="second_mortgage">2nd Mortgage / HELOAN</option></select></div>
+          <div class="fgroup"><label class="flabel">2nd Lien Lender</label><input class="finput" type="text" id="sl-second-lender" placeholder="e.g. Chase" oninput="slSyncSetup()"></div>
+          <div class="fgroup"><label class="flabel">2nd Lien Balance</label><div class="finput-pfx"><span class="pfx">$</span><input class="finput money-input" type="text" inputmode="numeric" id="sl-second-balance" placeholder="45,000" oninput="slSyncSetup()"></div></div>
+          <div class="fgroup"><label class="flabel">2nd Lien Monthly Payment</label><div class="finput-pfx"><span class="pfx">$</span><input class="finput money-input" type="text" inputmode="decimal" id="sl-second-payment" placeholder="420" oninput="slSyncSetup()"></div></div>
+          <div class="fgroup"><label class="flabel">2nd Lien Rate</label><div class="finput-sfx"><span class="sfx">%</span><input class="finput" type="number" step="0.125" id="sl-second-rate" placeholder="8.750" style="padding-right:30px" oninput="slSyncSetup()"></div></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer;font-family:var(--font-h);font-size:12px;font-weight:600;color:var(--gray-700)"><input type="checkbox" id="sl-second-payoff" checked style="accent-color:var(--teal);width:14px;height:14px" onchange="slSyncSetup()"> Pay off this lien with the new loan</label>
+        <div style="margin-top:8px;font-family:var(--font-h);font-size:11px;color:var(--gray-500);line-height:1.5">Kept in the debt list as a lien so it counts toward CLTV. Uncheck to leave it in place behind the new loan; each scenario / option can also pay it off or keep it on its own card.</div>
+      </div>
+      <div id="refi-lien-extra" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--gray-200)">
+        <div class="form-grid fg-auto" style="margin-bottom:12px">
+          <div class="fgroup"><label class="flabel">Monthly Gross Income (for DTI)</label><div class="finput-pfx"><span class="pfx">$</span><input class="finput money-input" type="text" inputmode="numeric" id="refi-income" placeholder="12,500" oninput="refiSetIncome(this.value)"></div></div>
+        </div>
+        <div style="background:var(--teal-xlt);border:1px solid var(--teal-lt);border-radius:var(--radius);padding:12px 16px">
+          <div style="font-family:var(--font-h);font-size:10px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">LTV &amp; CLTV Today</div>
+          <div id="refi-lien-summary" style="font-family:var(--font-h);font-size:12px"></div>
+        </div>
+      </div>
+    </div></div>
     <div style="background:var(--teal-xlt);border:1px solid var(--teal-lt);border-radius:var(--radius);padding:14px 18px">
       <div style="font-family:var(--font-h);font-size:10px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Equity Snapshot</div>
       <div id="sl-setup-summary" style="font-family:var(--font-h);font-size:12px"></div>
     </div>
-    <div style="margin-top:12px;font-family:var(--font-h);font-size:11px;color:var(--gray-500);line-height:1.5">Existing HELOCs or other subordinate liens are entered on the Debt Payoff tab (type HELOC) so they count toward CLTV and can be paid off or kept per option.</div>
+    <div style="margin-top:12px;font-family:var(--font-h);font-size:11px;color:var(--gray-500);line-height:1.5">Other subordinate liens can be added on the Debt Payoff tab as HELOC or 2nd Mortgage / HELOAN. Every lien counts toward CLTV and can be paid off or kept per option.</div>
   </div>
   <div id="refi-section" class="card" style="display:none">
     <div class="card-hd"><div><div class="section-eyebrow" id="refi-section-eyebrow">Refinance</div><div class="card-title" id="refi-section-title">Current Mortgage Statement Upload</div><div class="yellow-pip"></div><div class="card-sub" id="refi-section-sub">Upload your borrower's current statement to auto-extract loan details.</div></div></div>
@@ -2964,6 +3156,7 @@ input:focus, select:focus, textarea:focus{
         </div>
       </div>
     </details>
+    <div id="refi-second-slot" style="margin-top:16px"></div>
   </div>
   <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:4px" id="setup-next-row"><button class="btn btn-primary btn-lg" onclick="goNextFromSetup()" id="setup-next-btn">Next: Configure Scenarios →</button></div>
 </div>
@@ -3966,7 +4159,8 @@ function showTab(t) {
   if (t === 'analysis') { syncState(); renderAnalysis(); }
   if (t === 'export') { syncState(); if (typeof renderPublishedList === 'function') renderPublishedList(); if (typeof renderPublishSetupState === 'function') renderPublishSetupState(); }
   if (t === 'debts') { syncState(); if (!slIsActive()) seedFirstMortgageDebt(); renderDebtList(); renderDebtSummary(); }
-  if (t === 'scenarios' && slIsActive()) { syncState(); renderScenariosGrid(); }
+  if (t === 'scenarios' && (slIsActive() || appState.purpose === 'refi')) { syncState(); renderScenariosGrid(); }
+  if (t === 'setup' && appState.purpose === 'refi') { try { refiRenderLienSummary(); } catch (e) {} }
   // Always reset scroll position so a new tab starts at the top, not at
   // whatever scroll position the previous tab was on. Critical for the
   // Debt Payoff tab where the credit-report upload is at the top of the
@@ -4019,6 +4213,7 @@ function setPurpose(p) {
   }
   var amortSec = document.getElementById('amort-section');
   if (amortSec) amortSec.style.display = (p === 'refi') ? 'block' : 'none';
+  try { lienBlockPlace(); } catch (e) { console.warn('[lien block]', e); }
 }
 
 // ─────────────────────────────────────────────
@@ -4069,7 +4264,7 @@ function removeScenario(id) {
 function updateSc(id, field, value) {
   const sc = appState.scenarios.find(s => s.id === id);
   if (!sc) return;
-  if (field === 'loanAmount' || field === 'downPct' || field === 'ltvPct') sc._manualLoan = true;
+  if (field === 'loanAmount' || field === 'downPct' || field === 'ltvPct') { sc._manualLoan = true; sc._loanFromDebts = false; }
   if (['loanAmount','downPct','ltvPct','rate','term','points','sellerCredit','dpa','remainingTermMonths'].includes(field)) {
     sc[field] = parseFloat(value) || 0;
   } else if (field === 'addPremToLoan') { sc[field] = value; } else { sc[field] = value; }
@@ -4216,14 +4411,11 @@ function updateScComputed(id) {
       var consumerDebts = 0;
       if (appState.refiType === 'cash_out' && Array.isArray(appState.debts)) {
         appState.debts.forEach(function(d) {
-          if (!d || !d.included) return;
-          if (d.typeKey === 'first_mortgage') {
-            mortgageFromList += (d.balance || 0);
-          } else {
-            consumerDebts += (d.balance || 0);
-          }
+          if (d && d.included && d.typeKey === 'first_mortgage') mortgageFromList += (d.balance || 0);
         });
       }
+      // Debts and liens this scenario pays off (its own selection).
+      consumerDebts = scSplit(sc).paidBalance;
       var mortgagePayoff = Math.max(mortgageFromScenario, mortgageFromList);
       var paidOff = mortgagePayoff + consumerDebts;
       var loanAmt = sc.loanAmount || 0;
@@ -4241,6 +4433,7 @@ function updateScComputed(id) {
       }
     }
   }
+  refiAfterScComputed(sc, calc);
 }
 function renderScenariosGrid() {
   // This function rebuilds every card with innerHTML, which destroys any
@@ -4267,7 +4460,7 @@ function renderScenariosGrid() {
   const pp = appState.purchasePrice || 0;
   appState.scenarios.forEach((sc, idx) => {
     const div = document.createElement('div'); div.className = 'scenario-card';
-    div.innerHTML = '<div class="sc-header" style="background:'+sc.color+'"><div class="sc-num">'+(idx+1)+'</div><input class="sc-name-input" data-scid="'+sc.id+'" value="'+escHtml(sc.name)+'" placeholder="Scenario Name" onchange="updateScName('+sc.id+',this.value)" oninput="updateScName('+sc.id+',this.value)"><button class="sc-remove" onclick="removeScenario('+sc.id+')" title="Remove">\u2715</button></div><div class="sc-body"><div class="sc-row"><div><div class="sc-label">Loan Amount</div><div class="finput-pfx" style="position:relative"><span class="pfx" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);color:#9CA3AF;font-size:12px;font-family:var(--font-h)">$</span><input class="sc-input money-input" id="sc-loan-'+sc.id+'" type="text" inputmode="numeric" placeholder="0" value="'+(sc.loanAmount>0?sc.loanAmount:'')+'" style="padding-left:18px" oninput="updateSc('+sc.id+',\'loanAmount\',this.value)"></div></div><div><div class="sc-label">'+(appState.purpose==='refi'?'LTV %':'Down Payment %')+'</div><div class="finput-sfx" style="position:relative"><span style="position:absolute;right:8px;top:50%;transform:translateY(-50%);color:#9CA3AF;font-size:11px;font-family:var(--font-h)">%</span><input class="sc-input" id="sc-dp-'+sc.id+'" type="number" placeholder="'+(appState.purpose==='refi'?'80':'20')+'" value="'+(appState.purpose==='refi'?sc.ltvPct:sc.downPct)+'" style="padding-right:24px" oninput="updateSc('+sc.id+',\''+(appState.purpose==='refi'?'ltvPct':'downPct')+'\',this.value)"></div></div></div><div class="sc-row"><div><div class="sc-label">Interest Rate</div><div class="finput-sfx" style="position:relative"><span style="position:absolute;right:8px;top:50%;transform:translateY(-50%);color:#9CA3AF;font-size:11px;font-family:var(--font-h)">%</span><input class="sc-input" id="sc-rate-'+sc.id+'" type="number" step="0.125" value="'+sc.rate+'" style="padding-right:24px" oninput="updateSc('+sc.id+',\'rate\',this.value)"></div></div><div><div class="sc-label">Term</div><select class="sc-select" onchange="updateSc('+sc.id+',\'term\',this.value)"><option value="360" '+(sc.term===360?'selected':'')+'>30 Year</option><option value="300" '+(sc.term===300?'selected':'')+'>25 Year</option><option value="240" '+(sc.term===240?'selected':'')+'>20 Year</option><option value="180" '+(sc.term===180?'selected':'')+'>15 Year</option><option value="120" '+(sc.term===120?'selected':'')+'>10 Year</option><option value="84" '+(sc.term===84?'selected':'')+'>7/1 ARM</option><option value="60" '+(sc.term===60?'selected':'')+'>5/1 ARM</option></select></div></div><div class="sc-row"><div><div class="sc-label">Loan Type</div><select class="sc-select" id="sc-lt-'+sc.id+'" onchange="updateSc('+sc.id+',\'loanType\',this.value)"><option value="conventional" '+(sc.loanType==='conventional'?'selected':'')+'>Conventional</option><option value="fha" '+(sc.loanType==='fha'?'selected':'')+'>FHA</option><option value="va" '+(sc.loanType==='va'?'selected':'')+'>VA</option><option value="usda" '+(sc.loanType==='usda'?'selected':'')+'>USDA</option><option value="jumbo" '+(sc.loanType==='jumbo'?'selected':'')+'>Jumbo</option><option value="heloc" '+(sc.loanType==='heloc'?'selected':'')+'>HELOC</option></select></div><div><div class="sc-label">Upfront Premium</div><select class="sc-select" onchange="updateSc('+sc.id+',\'premium\',this.value)"><option value="none" '+(sc.premium==='none'?'selected':'')+'>None</option><option value="fha" '+(sc.premium==='fha'?'selected':'')+'>FHA (1.75%)</option><option value="va" '+(sc.premium==='va'?'selected':'')+'>VA (2.15%)</option><option value="va_sub" '+(sc.premium==='va_sub'?'selected':'')+'>VA Sub (1.65%)</option><option value="usda" '+(sc.premium==='usda'?'selected':'')+'>USDA (1.00%)</option></select></div></div><div class="sc-row"><div><div class="sc-label">Points</div><div class="finput-sfx" style="position:relative"><span style="position:absolute;right:8px;top:50%;transform:translateY(-50%);color:#9CA3AF;font-size:11px;font-family:var(--font-h)">pts</span><input class="sc-input" type="number" step="0.125" value="'+sc.points+'" style="padding-right:30px" oninput="updateSc('+sc.id+',\'points\',this.value)"></div></div><div><div class="sc-label">Seller Credit</div><div class="finput-pfx" style="position:relative"><span class="pfx" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);color:#9CA3AF;font-size:12px;font-family:var(--font-h)">$</span><input class="sc-input money-input" type="text" inputmode="numeric" value="'+sc.sellerCredit+'" style="padding-left:18px" oninput="updateSc('+sc.id+',\'sellerCredit\',this.value)"></div></div></div><div class="sc-row"><div><div class="sc-label">DPA / Grant</div><div class="finput-pfx" style="position:relative"><span class="pfx" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);color:#9CA3AF;font-size:12px;font-family:var(--font-h)">$</span><input class="sc-input money-input" type="text" inputmode="numeric" value="'+sc.dpa+'" style="padding-left:18px" oninput="updateSc('+sc.id+',\'dpa\',this.value)"></div></div><div style="display:flex;align-items:flex-end;padding-bottom:4px"><label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-family:var(--font-h);font-size:11px;color:var(--gray-700)"><input type="checkbox" '+(sc.addPremToLoan?'checked':'')+' style="accent-color:var(--teal)" onchange="updateSc('+sc.id+',\'addPremToLoan\',this.checked)"> Finance Premium</label></div></div>'+(sc.isCurrentLoan?'<div class="sc-row"><div style="grid-column:1/-1"><div class="sc-label" style="display:flex;align-items:center;gap:6px">Remaining Term <span style="font-size:9px;font-weight:600;background:var(--teal);color:#fff;border-radius:3px;padding:1px 5px">CURRENT LOAN</span></div><div style="display:flex;align-items:center;gap:8px"><input class="sc-input" type="number" placeholder="e.g. 284" value="'+(sc.remainingTermMonths||'')+'" style="width:90px" oninput="updateSc('+sc.id+',\'remainingTermMonths\',this.value)"><span style="font-family:var(--font-h);font-size:11px;color:var(--gray-500)">months</span>'+(sc.remainingTermMonths?'<span style="font-family:var(--font-h);font-size:11px;color:var(--teal);font-weight:700">'+Math.floor(sc.remainingTermMonths/12)+'y '+(sc.remainingTermMonths%12)+'m</span>':'<span style="font-family:var(--font-h);font-size:10px;color:var(--gray-400)">auto-filled from statement</span>')+'</div></div></div>':'')+'<div class="sc-divider"></div><div class="sc-computed"><div class="sc-computed-row"><span class="sc-computed-label">P&I Payment</span><span class="sc-computed-val highlight" id="sc-pi-'+sc.id+'">\u2014</span></div><div class="sc-computed-row"><span class="sc-computed-label">Monthly MIP/PMI</span><span class="sc-computed-val" id="sc-mip-'+sc.id+'">\u2014</span></div><div class="sc-computed-row"><span class="sc-computed-label">Upfront Premium</span><span class="sc-computed-val" id="sc-ufmip-'+sc.id+'">\u2014</span></div><div class="sc-computed-row" style="border-top:1px solid var(--gray-200);margin-top:4px;padding-top:6px"><span class="sc-computed-label" style="font-weight:700;color:var(--navy)">Total Monthly PITI</span><span class="sc-computed-val" style="font-size:14px;color:var(--navy)" id="sc-total-'+sc.id+'">\u2014</span></div><div class="sc-computed-row"><span class="sc-computed-label">LTV</span><span class="sc-computed-val" id="sc-ltv-'+sc.id+'">\u2014</span></div>'+(sc.isCurrentLoan?'':'<div class="sc-computed-row"><span class="sc-computed-label">Est. APR</span><span class="sc-computed-val" id="sc-apr-'+sc.id+'">\u2014</span></div><div class="sc-computed-row"><span class="sc-computed-label">Est. Cash to Close</span><span class="sc-computed-val" id="sc-ctc-'+sc.id+'">\u2014</span></div>'+((appState.purpose==='refi'&&appState.showCashToTable!==false)?'<div class="sc-computed-row" style="border-top:1px solid var(--yellow);margin-top:4px;padding-top:6px"><span class="sc-computed-label" style="font-weight:700;color:var(--navy)">Cash to the Table</span><span class="sc-computed-val" style="font-size:14px;color:var(--navy)" id="sc-ctt-'+sc.id+'">\u2014</span></div><div class="sc-computed-row" style="font-size:9.5px;color:var(--gray-400);font-family:var(--font-h);justify-content:flex-end;padding-top:2px;margin-top:0"><span style="font-style:italic" id="sc-ctt-breakdown-'+sc.id+'"></span></div>':'')+'')+'</div></div>';
+    div.innerHTML = '<div class="sc-header" style="background:'+sc.color+'"><div class="sc-num">'+(idx+1)+'</div><input class="sc-name-input" data-scid="'+sc.id+'" value="'+escHtml(sc.name)+'" placeholder="Scenario Name" onchange="updateScName('+sc.id+',this.value)" oninput="updateScName('+sc.id+',this.value)"><button class="sc-remove" onclick="removeScenario('+sc.id+')" title="Remove">\u2715</button></div><div class="sc-body"><div class="sc-row"><div><div class="sc-label">Loan Amount</div><div class="finput-pfx" style="position:relative"><span class="pfx" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);color:#9CA3AF;font-size:12px;font-family:var(--font-h)">$</span><input class="sc-input money-input" id="sc-loan-'+sc.id+'" type="text" inputmode="numeric" placeholder="0" value="'+(sc.loanAmount>0?sc.loanAmount:'')+'" style="padding-left:18px" oninput="updateSc('+sc.id+',\'loanAmount\',this.value)"></div></div><div><div class="sc-label">'+(appState.purpose==='refi'?'LTV %':'Down Payment %')+'</div><div class="finput-sfx" style="position:relative"><span style="position:absolute;right:8px;top:50%;transform:translateY(-50%);color:#9CA3AF;font-size:11px;font-family:var(--font-h)">%</span><input class="sc-input" id="sc-dp-'+sc.id+'" type="number" placeholder="'+(appState.purpose==='refi'?'80':'20')+'" value="'+(appState.purpose==='refi'?sc.ltvPct:sc.downPct)+'" style="padding-right:24px" oninput="updateSc('+sc.id+',\''+(appState.purpose==='refi'?'ltvPct':'downPct')+'\',this.value)"></div></div></div><div class="sc-row"><div><div class="sc-label">Interest Rate</div><div class="finput-sfx" style="position:relative"><span style="position:absolute;right:8px;top:50%;transform:translateY(-50%);color:#9CA3AF;font-size:11px;font-family:var(--font-h)">%</span><input class="sc-input" id="sc-rate-'+sc.id+'" type="number" step="0.125" value="'+sc.rate+'" style="padding-right:24px" oninput="updateSc('+sc.id+',\'rate\',this.value)"></div></div><div><div class="sc-label">Term</div><select class="sc-select" onchange="updateSc('+sc.id+',\'term\',this.value)"><option value="360" '+(sc.term===360?'selected':'')+'>30 Year</option><option value="300" '+(sc.term===300?'selected':'')+'>25 Year</option><option value="240" '+(sc.term===240?'selected':'')+'>20 Year</option><option value="180" '+(sc.term===180?'selected':'')+'>15 Year</option><option value="120" '+(sc.term===120?'selected':'')+'>10 Year</option><option value="84" '+(sc.term===84?'selected':'')+'>7/1 ARM</option><option value="60" '+(sc.term===60?'selected':'')+'>5/1 ARM</option></select></div></div><div class="sc-row"><div><div class="sc-label">Loan Type</div><select class="sc-select" id="sc-lt-'+sc.id+'" onchange="updateSc('+sc.id+',\'loanType\',this.value)"><option value="conventional" '+(sc.loanType==='conventional'?'selected':'')+'>Conventional</option><option value="fha" '+(sc.loanType==='fha'?'selected':'')+'>FHA</option><option value="va" '+(sc.loanType==='va'?'selected':'')+'>VA</option><option value="usda" '+(sc.loanType==='usda'?'selected':'')+'>USDA</option><option value="jumbo" '+(sc.loanType==='jumbo'?'selected':'')+'>Jumbo</option><option value="heloc" '+(sc.loanType==='heloc'?'selected':'')+'>HELOC</option></select></div><div><div class="sc-label">Upfront Premium</div><select class="sc-select" onchange="updateSc('+sc.id+',\'premium\',this.value)"><option value="none" '+(sc.premium==='none'?'selected':'')+'>None</option><option value="fha" '+(sc.premium==='fha'?'selected':'')+'>FHA (1.75%)</option><option value="va" '+(sc.premium==='va'?'selected':'')+'>VA (2.15%)</option><option value="va_sub" '+(sc.premium==='va_sub'?'selected':'')+'>VA Sub (1.65%)</option><option value="usda" '+(sc.premium==='usda'?'selected':'')+'>USDA (1.00%)</option></select></div></div><div class="sc-row"><div><div class="sc-label">Points</div><div class="finput-sfx" style="position:relative"><span style="position:absolute;right:8px;top:50%;transform:translateY(-50%);color:#9CA3AF;font-size:11px;font-family:var(--font-h)">pts</span><input class="sc-input" type="number" step="0.125" value="'+sc.points+'" style="padding-right:30px" oninput="updateSc('+sc.id+',\'points\',this.value)"></div></div><div><div class="sc-label">Seller Credit</div><div class="finput-pfx" style="position:relative"><span class="pfx" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);color:#9CA3AF;font-size:12px;font-family:var(--font-h)">$</span><input class="sc-input money-input" type="text" inputmode="numeric" value="'+sc.sellerCredit+'" style="padding-left:18px" oninput="updateSc('+sc.id+',\'sellerCredit\',this.value)"></div></div></div><div class="sc-row"><div><div class="sc-label">DPA / Grant</div><div class="finput-pfx" style="position:relative"><span class="pfx" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);color:#9CA3AF;font-size:12px;font-family:var(--font-h)">$</span><input class="sc-input money-input" type="text" inputmode="numeric" value="'+sc.dpa+'" style="padding-left:18px" oninput="updateSc('+sc.id+',\'dpa\',this.value)"></div></div><div style="display:flex;align-items:flex-end;padding-bottom:4px"><label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-family:var(--font-h);font-size:11px;color:var(--gray-700)"><input type="checkbox" '+(sc.addPremToLoan?'checked':'')+' style="accent-color:var(--teal)" onchange="updateSc('+sc.id+',\'addPremToLoan\',this.checked)"> Finance Premium</label></div></div>'+(sc.isCurrentLoan?'<div class="sc-row"><div style="grid-column:1/-1"><div class="sc-label" style="display:flex;align-items:center;gap:6px">Remaining Term <span style="font-size:9px;font-weight:600;background:var(--teal);color:#fff;border-radius:3px;padding:1px 5px">CURRENT LOAN</span></div><div style="display:flex;align-items:center;gap:8px"><input class="sc-input" type="number" placeholder="e.g. 284" value="'+(sc.remainingTermMonths||'')+'" style="width:90px" oninput="updateSc('+sc.id+',\'remainingTermMonths\',this.value)"><span style="font-family:var(--font-h);font-size:11px;color:var(--gray-500)">months</span>'+(sc.remainingTermMonths?'<span style="font-family:var(--font-h);font-size:11px;color:var(--teal);font-weight:700">'+Math.floor(sc.remainingTermMonths/12)+'y '+(sc.remainingTermMonths%12)+'m</span>':'<span style="font-family:var(--font-h);font-size:10px;color:var(--gray-400)">auto-filled from statement</span>')+'</div></div></div>':'')+'<div class="sc-divider"></div><div class="sc-computed"><div class="sc-computed-row"><span class="sc-computed-label">P&I Payment</span><span class="sc-computed-val highlight" id="sc-pi-'+sc.id+'">\u2014</span></div><div class="sc-computed-row"><span class="sc-computed-label">Monthly MIP/PMI</span><span class="sc-computed-val" id="sc-mip-'+sc.id+'">\u2014</span></div><div class="sc-computed-row"><span class="sc-computed-label">Upfront Premium</span><span class="sc-computed-val" id="sc-ufmip-'+sc.id+'">\u2014</span></div><div class="sc-computed-row" style="border-top:1px solid var(--gray-200);margin-top:4px;padding-top:6px"><span class="sc-computed-label" style="font-weight:700;color:var(--navy)">Total Monthly PITI</span><span class="sc-computed-val" style="font-size:14px;color:var(--navy)" id="sc-total-'+sc.id+'">\u2014</span></div><div class="sc-computed-row"><span class="sc-computed-label">LTV</span><span class="sc-computed-val" id="sc-ltv-'+sc.id+'">\u2014</span></div>'+(appState.purpose==='refi'?'<div class="sc-computed-row"><span class="sc-computed-label">CLTV</span><span class="sc-computed-val" id="sc-cltv-'+sc.id+'">\u2014</span></div>':'')+(sc.isCurrentLoan?'':'<div class="sc-computed-row"><span class="sc-computed-label">Est. APR</span><span class="sc-computed-val" id="sc-apr-'+sc.id+'">\u2014</span></div><div class="sc-computed-row"><span class="sc-computed-label">Est. Cash to Close</span><span class="sc-computed-val" id="sc-ctc-'+sc.id+'">\u2014</span></div>'+((appState.purpose==='refi'&&appState.showCashToTable!==false)?'<div class="sc-computed-row" style="border-top:1px solid var(--yellow);margin-top:4px;padding-top:6px"><span class="sc-computed-label" style="font-weight:700;color:var(--navy)">Cash to the Table</span><span class="sc-computed-val" style="font-size:14px;color:var(--navy)" id="sc-ctt-'+sc.id+'">\u2014</span></div><div class="sc-computed-row" style="font-size:9.5px;color:var(--gray-400);font-family:var(--font-h);justify-content:flex-end;padding-top:2px;margin-top:0"><span style="font-style:italic" id="sc-ctt-breakdown-'+sc.id+'"></span></div>':'')+'')+'</div>'+refiPayoffPickerHTML(sc)+'</div>';
     grid.appendChild(div);
     syncState(); updateScComputed(sc.id);
   });
@@ -4981,6 +5174,10 @@ function buildProposal(videoSrcMode, videoUrlOverride) {
     {label: 'Homeowners Ins.', hl: false, vals: calcs.map(function(c){return fmtDollar(c.monthlyHOI);})},
     {label: 'Total Monthly **', hl: true, vals: calcs.map(function(c){return fmtDollar(c.totalMonthly);})}
   ];
+  if (isRefi) {
+    var _cashRow = refiProposalCashRow(calcs); if (_cashRow) summaryMetrics.splice(4, 0, _cashRow);
+    var _cltvRow = refiProposalCltvRow(calcs, homeVal); if (_cltvRow) summaryMetrics.splice(3, 0, _cltvRow);
+  }
   var summaryRows = '';
   summaryMetrics.forEach(function(r){
     summaryRows += '<tr'+(r.hl?' class="b-row-hl"':'')+'><td>'+r.label+'</td>';
@@ -5159,6 +5356,9 @@ function buildProposal(videoSrcMode, videoUrlOverride) {
           loan: hrLoan
         });
       }
+
+      // Scenarios that pay off different debts: present each one as it was built.
+      if (refiAnyCustomPayoffs()) dcScenarios = refiDcScenarios(dcCurrentTotal);
 
       // CSS for radio reveal
       var dcRevealCSS = '';
@@ -5402,6 +5602,7 @@ function buildProposal(videoSrcMode, videoUrlOverride) {
             '<div><div class="b-sc-stat-lbl">LTV</div><div class="b-sc-stat-val">'+(homeVal>0?(c.totalLoan/homeVal*100).toFixed(1)+'%':'—')+'</div></div>' +
           '</div>' +
           (savStr ? '<div class="b-sc-savings'+savClass+'">'+savStr+'</div>' : '') +
+          (isRefi ? refiSelectorCashLine(sc, c) : '') +
         '</div>' +
         '<div class="b-sc-send">' +
           '<div class="b-sc-send-title">You picked <em>'+escHtml(scDisplayName(sc))+'</em>. Here\'s your message.</div>' +
@@ -6737,6 +6938,7 @@ function extractFromImage(file) {
 //  silent hang into a real, catchable error.
 // ---------------------------------------------------------------
 function fetchWithTimeout(url, opts, timeoutMs) {
+  if (typeof url === 'string' && url.indexOf('pm-gateway.partnersmortgage88.workers.dev/anthropic') !== -1) return window.pmClaudeGateway(opts && opts.body);
   timeoutMs = timeoutMs || 120000;
   var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
   var o = {};
@@ -8349,6 +8551,7 @@ function updateTabBadges() {
 var DEBT_TYPES = [
   { value: 'first_mortgage', label: 'First Mortgage', defRate: 7.0 },
   { value: 'heloc',          label: 'HELOC',          defRate: 9.5 },
+  { value: 'second_mortgage', label: '2nd Mortgage / HELOAN', defRate: 9.0 },
   { value: 'credit_card',    label: 'Credit Card',    defRate: 24.99 },
   { value: 'auto',           label: 'Auto Loan',      defRate: 8.5 },
   { value: 'student',        label: 'Student Loan',   defRate: 6.5 },
@@ -8443,9 +8646,22 @@ function seedFirstMortgageDebt() {
 }
 
 function addDebt() {
-  appState.debts.push(newDebt({ included: true }));
+  // New debts go to the top of the list so the LO can fill them in right
+  // under the Add button instead of scrolling to the bottom and back.
+  var nd = newDebt({ included: true });
+  appState.debts.unshift(nd);
+  window._debtListCollapsed = false;
   renderDebtList();
   renderDebtSummary();
+  setTimeout(function() {
+    var row = document.getElementById('debt-row-' + nd.id);
+    if (!row) return;
+    try { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { row.scrollIntoView(); } catch (e2) {} }
+    var inp = row.querySelector('.drc-creditor');
+    if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); } }
+    row.classList.add('debt-row-new');
+    setTimeout(function() { row.classList.remove('debt-row-new'); }, 1800);
+  }, 30);
 }
 
 function clearAllDebts() {
@@ -8457,12 +8673,14 @@ function clearAllDebts() {
   confirmBar.style.cssText = 'padding:14px 16px;background:#FEF2F2;border:1px solid #DC2626;border-radius:var(--radius);margin-bottom:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap';
   confirmBar.innerHTML = '<span style="font-family:var(--font-h);font-size:12px;font-weight:700;color:#7F1D1D;flex:1">Remove all debts? This cannot be undone.</span>' +
     '<button class="btn btn-ghost btn-sm" onclick="this.parentNode.remove()">Cancel</button>' +
-    '<button class="btn btn-sm" style="background:#DC2626;color:#fff;border:none" onclick="appState.debts=[];renderDebtList();renderDebtSummary();this.parentNode.remove()">Yes, clear all</button>';
+    '<button class="btn btn-sm" style="background:#DC2626;color:#fff;border:none" onclick="appState.debts=[];slSecondUnlink();renderDebtList();renderDebtSummary();this.parentNode.remove()">Yes, clear all</button>';
   wrap.insertBefore(confirmBar, wrap.firstChild);
 }
 
 function removeDebt(id) {
+  var wasSetup2nd = appState.debts.some(function(d) { return d.id === id && d._setup2nd; });
   appState.debts = appState.debts.filter(function(d) { return d.id !== id; });
+  if (wasSetup2nd) slSecondUnlink();
   renderDebtList();
   renderDebtSummary();
 }
@@ -8482,7 +8700,9 @@ function updateDebt(id, field, value) {
   } else {
     d[field] = value;
   }
+  if (d._setup2nd) slSecondFromDebt(d);
   renderDebtSummary();
+  if (field === 'typeKey' && slIsActive()) { renderDebtList(); return; }
   // Live update of the include checkbox visual state without re-rendering whole list:
   if (field === 'included') {
     var row = document.getElementById('debt-row-' + id);
@@ -8644,6 +8864,7 @@ function renderDebtList() {
         '<div class="drc-field"><label>Rate ' + estPill + '</label><div class="drc-input drc-input--sfx"><input type="number" step="0.01" value="' + (d.rate || '') + '" placeholder="0" oninput="updateDebt(' + d.id + ',\'rate\',this.value)"><span class="sfx">%</span></div></div>' +
         '<div class="drc-field"><label>Term <span class="drc-field-unit">mo</span></label><div class="drc-input"><input type="number" value="' + (d.termMonths || '') + '" placeholder="\u2014" oninput="updateDebt(' + d.id + ',\'termMonths\',this.value)"></div></div>' +
       '</div>' +
+      slDebtRowNote(d) +
     '</div>';
   });
 
@@ -8817,6 +9038,7 @@ function renderDebtSummary(partial) {
       ) +
 
     '</div>';
+  refiAppendDebtExtras(panel);
 }
 
 function summaryStat(label, value, sub, valColor) {
@@ -8831,9 +9053,10 @@ function applyDebtsToScenarios() {
   appState.scenarios.forEach(function(sc) {
     if (sc.isCurrentLoan) return;
     if (sc._loanAmountOverride) return; // respect explicit override
-    sc.loanAmount = s.proposedLoan;
+    sc.loanAmount = scProposedLoan(sc); // this scenario's own payoffs
     sc._manualLoan = true;
-    if (av > 0) sc.ltvPct = Math.round((s.proposedLoan / av) * 10000) / 100;
+    sc._loanFromDebts = true;
+    if (av > 0) sc.ltvPct = Math.round((sc.loanAmount / av) * 10000) / 100;
   });
   // Sync the existing cashout amount input
   var co = document.getElementById('sc-cashout-amt');
@@ -8893,22 +9116,23 @@ function crLogDone(ok, msg) {
 }
 
 var CR_AI_PROMPT = [
-  'You are extracting tradeline data from a consumer credit report.',
+  'You are extracting liabilities (tradelines) from a consumer credit report for a mortgage loan officer.',
   '',
   'Return ONLY a valid JSON array (no preamble, no markdown, no code fences). Each element follows this schema:',
-  '{"creditor":"string","type":"first_mortgage|heloc|credit_card|auto|student|personal|installment|medical|other","balance":NUMBER,"payment":NUMBER,"rate":NUMBER_OR_NULL,"termMonths":NUMBER_OR_NULL}',
+  '{"creditor":"string","type":"first_mortgage|heloc|second_mortgage|credit_card|auto|student|personal|installment|medical|other","balance":NUMBER,"payment":NUMBER,"rate":NUMBER_OR_NULL,"termMonths":NUMBER_OR_NULL}',
   '',
   'Rules:',
-  '- Include only OPEN accounts with a non-zero current balance.',
-  '- Exclude closed accounts, collections, charge-offs, accounts in dispute, and inquiries.',
+  '- Include every OPEN / ACTIVE account with a current balance above zero, from every bureau section.',
+  '- If the same account appears under more than one bureau (Experian, Equifax, TransUnion), list it ONCE.',
+  '- Exclude closed, paid, transferred or sold accounts, collections, charge-offs, authorized-user accounts, and inquiries.',
   '- Exclude account numbers, SSNs, addresses, employer info, and personal identifiers.',
-  '- For credit cards: balance = current balance, payment = minimum payment due.',
-  '- For installment loans (auto/student/personal): balance = current balance, payment = scheduled monthly payment.',
-  '- For mortgages: balance = current balance, payment = principal & interest only if separable, otherwise full PITI.',
+  '- balance = current/reported balance. payment = scheduled or minimum monthly payment as reported (0 if none is shown).',
+  '- For mortgages: payment = the reported monthly payment.',
   '- If interest rate is not stated on the report, set rate to null. Do NOT guess.',
   '- If remaining term in months is not stated, set termMonths to null. Do NOT guess.',
-  '- Use type \"first_mortgage\" only for primary residence mortgages, \"heloc\" for home equity lines.',
+  '- type: "first_mortgage" for the first lien on the home, "heloc" for home equity LINES of credit, "second_mortgage" for closed-end second mortgages / home equity loans. Revolving bank/store cards are "credit_card".',
   '- creditor should be the lender or card issuer name as shown on the report.',
+  '- The text may be one part of a longer report; extract what is in this part.',
   '',
   'If no qualifying open accounts are found, return [].',
   'If you can read the document at all, return at least an empty array; never refuse.'
@@ -8958,51 +9182,97 @@ function crExtractFromPDF(file, apiKey) {
       crSendPdfAsDocument(file, apiKey);
       return;
     }
-    try { pdfjsLib.GlobalWorkerOptions.workerSrc = ''; } catch(_e) {}
-    try { pdfjsLib.GlobalWorkerOptions.workerPort = null; } catch(_e) {}
-
-    pdfjsLib.getDocument({ data: buf, disableWorker: true, isEvalSupported: false }).promise.then(function(pdf) {
-      var maxPages = Math.min(pdf.numPages, 10);
-      crLog('log', ['[CR] pdf loaded, total pages:', pdf.numPages, 'using:', maxPages]);
-      showCRLoading('Rendering ' + maxPages + ' page' + (maxPages === 1 ? '' : 's') + '…');
-      var imgPromises = [];
-      for (var p = 1; p <= maxPages; p++) {
-        imgPromises.push(crRenderPageImg(pdf, p));
-      }
-      Promise.all(imgPromises).then(function(images) {
-        var imgContents = images.filter(Boolean).map(function(img) {
-          return { type: 'image', source: { type: 'base64', media_type: 'image/png', data: img } };
-        });
-        if (imgContents.length === 0) {
-          crLog('warn', ['[CR] no page images rendered, falling back to document upload']);
-          crSendPdfAsDocument(file, apiKey);
-          return;
+    pdfjsLib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise.then(function(pdf) {
+      crLog('log', ['[CR] pdf loaded, pages:', pdf.numPages]);
+      showCRLoading('Reading ' + pdf.numPages + ' page' + (pdf.numPages === 1 ? '' : 's') + '\u2026');
+      return crPdfText(pdf).then(function(pages) {
+        var chars = pages.join('').replace(/\[Page \d+\]|\s/g, '').length;
+        crLog('log', ['[CR] text characters extracted:', chars]);
+        if (chars >= 150 * pdf.numPages || chars >= 4000) {
+          var batches = crTextBatches(pages);
+          crLog('log', ['[CR] text report -> ', batches.length, 'request(s)']);
+          return crRunBatches(batches);
         }
-        crLog('log', ['[CR] sending', imgContents.length, 'page images to AI']);
-        showCRLoading('Analyzing ' + imgContents.length + ' page' + (imgContents.length === 1 ? '' : 's') + ' with Claude…');
-        crCallAI(apiKey, imgContents);
-      }).catch(function(err) {
-        crLog('error', ['[CR] render error:', err && err.message ? err.message : String(err)]);
-        crSendPdfAsDocument(file, apiKey);
+        crLog('log', ['[CR] little text found (scanned report) -> page images']);
+        return crImageBatches(pdf).then(crRunBatches);
       });
-    }).catch(function(err) {
-      crLog('error', ['[CR] pdf parse error:', err && err.message ? err.message : String(err)]);
-      crSendPdfAsDocument(file, apiKey);
-    });
+    }).then(crFinish).catch(crFail);
   };
-  reader.onerror = function() { showToast('Could not read PDF file', '⚠'); hideCRLoading(); };
+  reader.onerror = function() { showToast('Could not read PDF file', '\u26A0'); hideCRLoading(); };
   reader.readAsArrayBuffer(file);
+}
+
+// Page text with line breaks preserved so tradeline tables stay readable.
+function crPdfText(pdf) {
+  var pages = [], chain = Promise.resolve();
+  for (var p = 1; p <= pdf.numPages; p++) (function(p) {
+    chain = chain.then(function() { return pdf.getPage(p); }).then(function(pg) { return pg.getTextContent(); }).then(function(tc) {
+      var out = '', lastY = null;
+      tc.items.forEach(function(it) {
+        if (!it || typeof it.str !== 'string') return;
+        var y = it.transform ? Math.round(it.transform[5]) : null;
+        if (lastY !== null && y !== null && Math.abs(y - lastY) > 2) out += '\n';
+        else if (out && !/\s$/.test(out)) out += ' ';
+        out += it.str;
+        if (it.hasEOL) { out += '\n'; lastY = null; } else lastY = y;
+      });
+      pages.push('[Page ' + p + ']\n' + out.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim());
+    }).catch(function(err) { crLog('warn', ['[CR] page', p, 'text failed:', err && err.message]); });
+  })(p);
+  return chain.then(function() { return pages; });
+}
+
+// Split long reports into requests of ~140k characters with one page of
+// overlap so a tradeline split across a page break is still read whole.
+function crTextBatches(pages) {
+  var LIMIT = 140000, batches = [], cur = [], len = 0;
+  for (var i = 0; i < pages.length; i++) {
+    var pg = pages[i].length > LIMIT ? pages[i].slice(0, LIMIT) : pages[i];
+    if (len + pg.length > LIMIT && cur.length) {
+      batches.push(cur);
+      var last = cur[cur.length - 1];
+      cur = last.length < LIMIT / 4 ? [last] : [];
+      len = cur.length ? last.length : 0;
+    }
+    cur.push(pg); len += pg.length;
+  }
+  if (cur.length) batches.push(cur);
+  return batches.map(function(b, i) {
+    var hdr = batches.length > 1 ? '--- CREDIT REPORT TEXT (part ' + (i + 1) + ' of ' + batches.length + ') ---\n' : '--- CREDIT REPORT TEXT ---\n';
+    return [{ type: 'text', text: hdr + b.join('\n\n') + '\n--- END OF REPORT TEXT ---' }];
+  });
+}
+
+function crImageBatches(pdf) {
+  return (window.pmSampleLimits ? window.pmSampleLimits() : Promise.resolve(null)).then(function(lim) {
+    var per = lim && lim.images && lim.images.maxCount ? Math.min(lim.images.maxCount, 8) : 0;
+    if (!per) throw new Error('This looks like a scanned report and image reading is not available here. Enter the debts manually or upload a text-based PDF.');
+    var pages = Math.min(pdf.numPages, 40), imgs = [], chain = Promise.resolve();
+    for (var p = 1; p <= pages; p++) (function(p) {
+      chain = chain.then(function() {
+        showCRLoading('Rendering page ' + p + ' of ' + pages + '\u2026');
+        return crRenderPageImg(pdf, p);
+      }).then(function(b64) { if (b64) imgs.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: b64 } }); });
+    })(p);
+    return chain.then(function() {
+      if (!imgs.length) throw new Error('Could not render any pages of this PDF.');
+      var batches = [];
+      for (var i = 0; i < imgs.length; i += per) batches.push(imgs.slice(i, i + per));
+      return batches;
+    });
+  });
 }
 
 function crRenderPageImg(pdf, pageNum) {
   return pdf.getPage(pageNum).then(function(page) {
-    var viewport = page.getViewport({ scale: 1.8 });
+    var viewport = page.getViewport({ scale: 1.5 });
     var canvas = document.createElement('canvas');
     canvas.width = viewport.width;
     canvas.height = viewport.height;
     var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
     return page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function() {
-      return canvas.toDataURL('image/png').split(',')[1];
+      return canvas.toDataURL('image/jpeg', 0.82).split(',')[1];
     });
   }).catch(function(err) {
     crLog('warn', ['[CR] page', pageNum, 'render failed:', err && err.message ? err.message : String(err)]);
@@ -9011,76 +9281,86 @@ function crRenderPageImg(pdf, pageNum) {
 }
 
 function crSendPdfAsDocument(file, apiKey) {
-  showCRLoading('Sending PDF directly to Claude…');
+  showCRLoading('Sending PDF directly to Claude\u2026');
   var reader = new FileReader();
   reader.onload = function(e) {
     var b64 = (e.target.result || '').split(',')[1] || '';
-    if (!b64) { showToast('Could not read PDF', '⚠'); hideCRLoading(); return; }
+    if (!b64) { showToast('Could not read PDF', '\u26A0'); hideCRLoading(); return; }
     crLog('log', ['[CR] sending raw PDF as document, base64 size:', b64.length, 'chars']);
     crCallAI(apiKey, [{ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: b64 } }]);
   };
-  reader.onerror = function() { showToast('Could not read PDF file', '⚠'); hideCRLoading(); };
+  reader.onerror = function() { showToast('Could not read PDF file', '\u26A0'); hideCRLoading(); };
   reader.readAsDataURL(file);
 }
 
-function crCallAI(apiKey, contentParts) {
-  contentParts.push({ type: 'text', text: CR_AI_PROMPT });
-  var body = JSON.stringify({
-    model: AI_MODEL,
-    max_tokens: 8000,
-    messages: [{ role: 'user', content: contentParts }]
-  });
-  crLog('log', ['[CR] calling API, body size:', body.length, 'chars']);
-  fetchWithTimeout('https://pm-gateway.partnersmortgage88.workers.dev/anthropic', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: body
-  }, 120000).then(function(r) {
-    crLog('log', ['[CR] response status:', r.status]);
+// One AI request -> array of tradelines (rejects with a readable message).
+function crRequest(contentParts) {
+  var parts = contentParts.slice();
+  parts.push({ type: 'text', text: CR_AI_PROMPT });
+  var body = JSON.stringify({ model: AI_MODEL, max_tokens: 8000, messages: [{ role: 'user', content: parts }] });
+  crLog('log', ['[CR] calling AI, body size:', body.length, 'chars']);
+  return fetchWithTimeout('https://pm-gateway.partnersmortgage88.workers.dev/anthropic', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body
+  }, 300000).then(function(r) {
     return r.text().then(function(rawText) {
-      var parsed;
-      try { parsed = JSON.parse(rawText); }
-      catch (e) {
-        crLog('error', ['[CR] non-JSON response (first 500 chars):', rawText.slice(0, 500)]);
-        throw new Error('API returned non-JSON (status ' + r.status + ')');
-      }
-      return parsed;
+      var data;
+      try { data = JSON.parse(rawText); } catch (e) { throw new Error('AI returned an unreadable response (status ' + r.status + ')'); }
+      if (!r.ok || data.error) throw new Error((data.error && data.error.message) || ('AI request failed (' + r.status + ')'));
+      var text = (data.content || []).map(function(c) { return c.text || ''; }).join('').trim();
+      crLog('log', ['[CR] AI raw response (first 800 chars):', text.slice(0, 800)]);
+      if (!text) throw new Error('AI returned no text. Try a clearer report.');
+      var arr = crParseJsonArray(text);
+      if (!Array.isArray(arr)) { crLog('error', ['[CR] could not parse JSON array:', text]); throw new Error('Could not read debts from the AI response. See the extraction log.'); }
+      return arr;
     });
-  }).then(function(data) {
-    if (data.error) {
-      crLog('error', ['[CR] API error:', data.error]);
-      showToast('API error: ' + (data.error.message || 'check API key'), '⚠');
-      crLogDone(false, (data.error && data.error.type) || 'api_error');
-      hideCRLoading();
-      return;
-    }
-    var text = (data.content || []).map(function(c) { return c.text || ''; }).join('').trim();
-    crLog('log', ['[CR] AI raw response (first 800 chars):', text.slice(0, 800)]);
-    if (!text) {
-      showToast('AI returned no text — try a clearer report', '⚠');
-      crLogDone(false, 'empty response');
-      hideCRLoading();
-      return;
-    }
-    var arr = crParseJsonArray(text);
-    if (!Array.isArray(arr)) {
-      crLog('error', ['[CR] could not parse JSON array. Full text below:', text]);
-      showToast('Could not read debts from AI response — see extraction log', '⚠');
-      crLogDone(false, 'parse failed');
-      hideCRLoading();
-      return;
-    }
-    crLog('log', ['[CR] parsed', arr.length, 'debt items']); crLogDone(true, 'imported ' + arr.length);
-    importExtractedDebts(arr);
-    hideCRLoading();
-  }).catch(function(err) {
-    crLog('error', ['[CR] fetch error:', err && err.message ? err.message : String(err)]);
-    showToast('Extraction failed: ' + (err && err.message ? err.message : 'network error'), '⚠');
-    crLogDone(false, 'fetch failed');
-    hideCRLoading();
   });
+}
+
+function crRunBatches(batches) {
+  var all = [], i = 0;
+  function next() {
+    if (i >= batches.length) return Promise.resolve(all);
+    showCRLoading(batches.length > 1 ? 'Analyzing part ' + (i + 1) + ' of ' + batches.length + ' with Claude\u2026' : 'Analyzing report with Claude\u2026');
+    return crRequest(batches[i++]).then(function(arr) { all = all.concat(arr); return next(); });
+  }
+  return next();
+}
+
+// Same account read twice (bureau repeats, page overlap) -> keep one.
+function crDedupe(arr) {
+  var seen = {}, out = [];
+  (arr || []).forEach(function(it) {
+    if (!it) return;
+    var bal = Math.round(parseFloat(String(it.balance).replace(/[^0-9.\-]/g, '')) || 0);
+    var key = String(it.creditor || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12) + '|' + bal;
+    if (seen[key]) return;
+    seen[key] = true;
+    it.balance = bal;
+    if (it.payment !== null && it.payment !== undefined) it.payment = parseFloat(String(it.payment).replace(/[^0-9.\-]/g, '')) || 0;
+    out.push(it);
+  });
+  return out;
+}
+
+function crFinish(arr) {
+  arr = crDedupe(arr);
+  crLog('log', ['[CR] parsed', arr.length, 'debt items']);
+  crLogDone(true, 'imported ' + arr.length);
+  importExtractedDebts(arr);
+  hideCRLoading();
+}
+
+function crFail(err) {
+  var msg = err && err.message ? err.message : String(err || 'unknown error');
+  crLog('error', ['[CR] failed:', msg]);
+  showToast('Credit report: ' + msg, '\u26A0');
+  crLogDone(false, msg.slice(0, 60));
+  hideCRLoading();
+}
+
+function crCallAI(apiKey, contentParts) {
+  showCRLoading('Analyzing with Claude\u2026');
+  crRequest(contentParts).then(crFinish).catch(crFail);
 }
 
 function crParseJsonArray(text) {
@@ -9129,6 +9409,19 @@ function importExtractedDebts(arr) {
       if (existingBal > 0 && (diff < 5000 || diff / existingBal < 0.05)) {
         duplicateMortgage = { existing: existingFirstMortgage, incoming: item };
         return; // don't import yet
+      }
+    }
+
+    if (slIsLienType(typeKey)) {
+      var linked = appState.debts.find(function(x) { return x._setup2nd; });
+      if (linked && linked.balance > 0) {
+        var ld = Math.abs(balance - linked.balance);
+        if (ld < 5000 || ld / linked.balance < 0.05) {
+          if (!linked.payment && payment) linked.payment = payment;
+          if (!linked.creditor && item.creditor) linked.creditor = item.creditor;
+          slSecondFromDebt(linked);
+          return;
+        }
       }
     }
 
@@ -9370,6 +9663,7 @@ function renderDebtConsolAnalysis() {
     html += '</div>';
   }
 
+  html += refiScenarioPayoffTableHTML();
   body.innerHTML = html;
 }
 
@@ -9387,6 +9681,288 @@ function legendDot(color, label) {
 // ═══════════════════════════════════════════════════════════════════════════
 //  SAVE / LOAD SCENARIO INFRASTRUCTURE
 // ═══════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════════════════
+//  REFINANCE: existing 2nd lien, CLTV, per-scenario payoffs, DTI, cash at close
+//  The 2nd lien block on Setup is shared with Second Lien mode (same fields,
+//  same linked debt row); it is moved into the Refinance card in refi mode.
+//  Each refi scenario can pay off its own set of debts (cash-out: every debt;
+//  rate & term: liens only). Overrides keep only rows that differ from the
+//  Debt Payoff tab, so new debts follow the tab.
+// ═══════════════════════════════════════════════════════════════════════════
+function lienBlockPlace() {
+  var blk = document.getElementById('sl-second-block'); if (!blk) return;
+  var isRefi = appState.purpose === 'refi';
+  var target = isRefi ? document.getElementById('refi-second-slot') : document.getElementById('sl-second-home');
+  if (target && blk.parentNode !== target) target.appendChild(blk);
+  var extra = document.getElementById('refi-lien-extra'); if (extra) extra.style.display = isRefi ? 'block' : 'none';
+  var inc = document.getElementById('refi-income'); if (inc) inc.value = slState().monthlyIncome || '';
+  if (window.formatAllMoneyInputs) window.formatAllMoneyInputs();
+  slFillSecond();
+  refiRenderLienSummary();
+}
+function refiSetIncome(v) {
+  slState().monthlyIncome = parseFloat(String(v).replace(/[^0-9.\-]/g, '')) || 0;
+  try { renderDebtSummary(); } catch (e) {}
+}
+function refiCurrentSc() { return (appState.scenarios || []).find(function(s) { return s.isCurrentLoan; }) || null; }
+function refiFirstBalance() {
+  var cur = refiCurrentSc();
+  if (cur && cur.loanAmount > 0) return cur.loanAmount;
+  var fm = (appState.debts || []).find(function(d) { return d.typeKey === 'first_mortgage' && d.balance > 0; });
+  if (fm) return fm.balance;
+  if (window._extractedLoan && window._extractedLoan.balance) return window._extractedLoan.balance;
+  return 0;
+}
+function refiPool() {
+  var co = appState.refiType === 'cash_out';
+  return (appState.debts || []).filter(function(d) {
+    return d.typeKey !== 'first_mortgage' && (d.balance > 0 || d.payment > 0) && (co || slIsLienType(d.typeKey));
+  });
+}
+function scPaid(sc, d) {
+  if (!sc || sc.isCurrentLoan) return false;
+  var o = sc.payoffOverrides || {};
+  return Object.prototype.hasOwnProperty.call(o, d.id) ? !!o[d.id] : !!d.included;
+}
+function scSplit(sc) {
+  var pool = refiPool();
+  var paid = pool.filter(function(d) { return scPaid(sc, d); });
+  var sum = function(a, k) { var t = 0; a.forEach(function(x) { t += (x[k] || 0); }); return t; };
+  var allLiens = (appState.debts || []).filter(function(d) { return slIsLienType(d.typeKey) && d.balance > 0; });
+  var keptLiens = allLiens.filter(function(d) { return paid.indexOf(d) === -1; });
+  return { pool: pool, paid: paid, paidBalance: sum(paid, 'balance'), paidPayment: sum(paid, 'payment'),
+    allLienBalance: sum(allLiens, 'balance'), keptLienBalance: sum(keptLiens, 'balance') };
+}
+// Monthly payments on non-mortgage debts that stay after this scenario closes.
+function refiKeptPayment(sc) {
+  var t = 0;
+  (appState.debts || []).forEach(function(d) {
+    if (d.typeKey === 'first_mortgage' || !(d.balance > 0 || d.payment > 0)) return;
+    if (sc && !sc.isCurrentLoan && refiPool().indexOf(d) !== -1 && scPaid(sc, d)) return;
+    t += (d.payment || 0);
+  });
+  return t;
+}
+function refiCashToTable(sc, calc) {
+  var cur = refiCurrentSc();
+  var mortgageFromScenario = cur ? (cur.loanAmount || 0) : 0;
+  var mortgageFromList = 0;
+  if (appState.refiType === 'cash_out') (appState.debts || []).forEach(function(d) { if (d && d.included && d.typeKey === 'first_mortgage') mortgageFromList += (d.balance || 0); });
+  var mortgagePayoff = Math.max(mortgageFromScenario, mortgageFromList);
+  var otherPayoffs = scSplit(sc).paidBalance;
+  var loanAmt = sc.loanAmount || 0;
+  return { mortgagePayoff: mortgagePayoff, otherPayoffs: otherPayoffs, loan: loanAmt, costs: calc.cashToClose,
+    cashToTable: mortgagePayoff + otherPayoffs + calc.cashToClose - loanAmt };
+}
+function refiCltv(sc, calc) {
+  var av = appState.appraisedValue || appState.purchasePrice || 0;
+  if (!(av > 0)) return 0;
+  var sp = scSplit(sc);
+  var liens = sc.isCurrentLoan ? sp.allLienBalance : sp.keptLienBalance;
+  return (calc.totalLoan + liens) / av * 100;
+}
+function scProposedLoan(sc) {
+  var s = getProposedCashOutLoan();
+  var firstIncl = 0;
+  (appState.debts || []).forEach(function(d) { if (d.included && d.typeKey === 'first_mortgage') firstIncl += (d.balance || 0); });
+  var nonFirstIncl = s.summary.totalBalance - firstIncl;
+  return Math.round(s.proposedLoan - nonFirstIncl + scSplit(sc).paidBalance);
+}
+
+// ── Scenario card: payoff picker, CLTV ──────────────────────────────────────
+function refiPayoffPickerHTML(sc) {
+  if (appState.purpose !== 'refi' || sc.isCurrentLoan) return '';
+  var pool = refiPool();
+  if (!pool.length) return '';
+  var rows = pool.map(function(d) {
+    var nm = d.creditor || debtTypeMeta(d.typeKey).label;
+    return '<label style="display:flex;align-items:center;gap:6px;padding:4px 0;cursor:pointer;font-family:var(--font-h);font-size:11px;color:var(--gray-700);border-bottom:1px solid var(--gray-100,#F3F4F6)">' +
+      '<input type="checkbox" style="accent-color:var(--teal);flex-shrink:0" ' + (scPaid(sc, d) ? 'checked' : '') + ' onchange="scTogglePayoffDebt(' + sc.id + ',' + d.id + ',this.checked)">' +
+      '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + escHtml(nm) + '">' + escHtml(nm) + (slIsLienType(d.typeKey) ? ' <span style="font-size:9px;font-weight:700;color:var(--teal)">LIEN</span>' : '') + '</span>' +
+      '<span style="font-weight:700;color:var(--navy)">' + fmtDollar(d.balance) + '</span>' +
+      '<span style="color:var(--gray-400);font-size:10px;min-width:58px;text-align:right">' + fmtDollar(d.payment) + '/mo</span></label>';
+  }).join('');
+  return '<div style="margin-top:10px">' +
+    '<div class="sc-label">' + (appState.refiType === 'cash_out' ? 'Debts Paid Off in This Scenario' : 'Liens Paid Off in This Scenario') + '</div>' +
+    '<details style="border:1px solid var(--gray-200);border-radius:6px;background:var(--gray-50);padding:0 8px">' +
+      '<summary style="cursor:pointer;padding:7px 0;font-family:var(--font-h);font-size:10.5px;color:var(--gray-600,#4B5563);display:flex;align-items:center;gap:6px;list-style:none"><span style="color:var(--teal);font-weight:800">\u25BE</span><span id="sc-paysum-' + sc.id + '" style="flex:1"></span>' +
+        '<button type="button" id="sc-payreset-' + sc.id + '" onclick="event.preventDefault();event.stopPropagation();scResetPayoffs(' + sc.id + ')" style="display:none;border:none;background:none;color:var(--teal);font-family:var(--font-h);font-size:10px;font-weight:700;cursor:pointer;padding:0;text-decoration:underline">Match Debt Payoff tab</button></summary>' +
+      '<div style="max-height:200px;overflow:auto;padding-bottom:6px">' + rows + '</div>' +
+    '</details></div>';
+}
+function scTogglePayoffDebt(scId, debtId, checked) {
+  var sc = appState.scenarios.find(function(s) { return s.id === scId; }); if (!sc) return;
+  var d = (appState.debts || []).find(function(x) { return x.id === debtId; }); if (!d) return;
+  if (!sc.payoffOverrides) sc.payoffOverrides = {};
+  if (!!checked === !!d.included) delete sc.payoffOverrides[debtId];
+  else sc.payoffOverrides[debtId] = !!checked;
+  refiResizeIfAuto(sc);
+  updateScComputed(scId);
+}
+function scResetPayoffs(scId) {
+  var sc = appState.scenarios.find(function(s) { return s.id === scId; }); if (!sc) return;
+  sc.payoffOverrides = {};
+  refiResizeIfAuto(sc);
+  renderScenariosGrid();
+}
+// A loan amount that came from "Apply to scenarios" follows that scenario's
+// payoffs; a loan amount the LO typed is left alone.
+function refiResizeIfAuto(sc) {
+  if (!sc._loanFromDebts || appState.refiType !== 'cash_out') return;
+  sc.loanAmount = scProposedLoan(sc);
+  var av = appState.appraisedValue || appState.purchasePrice || 0;
+  if (av > 0) sc.ltvPct = Math.round(sc.loanAmount / av * 10000) / 100;
+  var la = document.getElementById('sc-loan-' + sc.id); if (la) la.value = sc.loanAmount > 0 ? sc.loanAmount : '';
+  var dp = document.getElementById('sc-dp-' + sc.id); if (dp) dp.value = sc.ltvPct;
+  if (window.formatAllMoneyInputs) window.formatAllMoneyInputs();
+}
+function refiAfterScComputed(sc, calc) {
+  if (appState.purpose !== 'refi') return;
+  var el = document.getElementById('sc-cltv-' + sc.id);
+  if (el) { var v = refiCltv(sc, calc); el.textContent = v > 0 ? v.toFixed(2) + '%' : '\u2014'; }
+  var sum = document.getElementById('sc-paysum-' + sc.id);
+  if (sum) {
+    var sp = scSplit(sc), o = sc.payoffOverrides || {}, custom = false;
+    sp.pool.forEach(function(d) { if (Object.prototype.hasOwnProperty.call(o, d.id) && !!o[d.id] !== !!d.included) custom = true; });
+    sum.innerHTML = '<b style="color:var(--navy)">' + sp.paid.length + ' of ' + sp.pool.length + '</b> paid off \u00b7 ' + fmtDollar(sp.paidBalance) + (custom ? ' <span style="font-size:9px;font-weight:700;color:#92400E;background:#FFFBEB;border:1px solid #FDE68A;border-radius:3px;padding:1px 4px">CUSTOM</span>' : ' <span style="color:var(--gray-400)">(Debt Payoff tab)</span>');
+    var rb = document.getElementById('sc-payreset-' + sc.id); if (rb) rb.style.display = custom ? 'inline' : 'none';
+  }
+  if (sc.isCurrentLoan) refiRenderLienSummary();
+}
+
+// ── Setup: LTV / CLTV for the refinance ─────────────────────────────────────
+function refiRenderLienSummary() {
+  var el = document.getElementById('refi-lien-summary'); if (!el) return;
+  if (appState.purpose !== 'refi') { el.innerHTML = ''; return; }
+  var v = appState.appraisedValue || parseFloat(val('appraisedValue')) || 0;
+  var first = refiFirstBalance();
+  var liens = 0, keptL = 0;
+  (appState.debts || []).forEach(function(d) { if (slIsLienType(d.typeKey) && d.balance > 0) { liens += d.balance; if (!d.included) keptL += d.balance; } });
+  if (!v || !first) { el.innerHTML = '<span style="color:var(--gray-400)">Enter the home value and add the current loan (upload or manual entry) to see LTV and CLTV.</span>'; return; }
+  var cell = function(l, x, hl) { return '<div><div style="font-size:9.5px;font-weight:700;color:' + (hl ? 'var(--teal)' : 'var(--gray-500)') + ';text-transform:uppercase;letter-spacing:.06em">' + l + '</div><div style="font-size:15px;font-weight:800;color:var(--navy)">' + x + '</div></div>'; };
+  el.innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;font-family:var(--font-h)">' +
+    cell('Current LTV', (first / v * 100).toFixed(2) + '%', true) +
+    cell('Current CLTV', ((first + liens) / v * 100).toFixed(2) + '%', true) +
+    cell('2nd Liens', liens > 0 ? fmtDollar(liens) : 'None') +
+    cell('Total Equity', fmtDollar(v - first - liens)) + '</div>' +
+    (liens > 0 ? '<div style="margin-top:8px;font-size:11px;color:var(--gray-500)">' + (keptL > 0 ? fmtDollar(keptL) + ' in liens stays in place (subordinated) unless a scenario pays it off. ' : 'Liens are selected for payoff in the refinance. ') + 'Each scenario card shows its own CLTV.</div>' : '');
+}
+
+// ── Debt Payoff tab: DTI + per scenario table (refi) ────────────────────────
+function refiHousingToday() {
+  var cur = refiCurrentSc();
+  if (cur) { try { return calcScenario(cur).totalMonthly || 0; } catch (e) {} }
+  var fm = (appState.debts || []).find(function(d) { return d.typeKey === 'first_mortgage'; });
+  return (fm ? fm.payment || 0 : 0) + (appState.annualTaxes || 0) / 12 + (appState.annualHOI || 0) / 12 + (appState.monthlyHOA || 0);
+}
+function refiScenarioRows() {
+  var inc = slState().monthlyIncome || 0;
+  return (appState.scenarios || []).filter(function(s) { return !s.isCurrentLoan; }).map(function(sc) {
+    var c = calcScenario(sc), sp = scSplit(sc), kept = refiKeptPayment(sc), ct = refiCashToTable(sc, c);
+    return { sc: sc, c: c, sp: sp, kept: kept, total: c.totalMonthly + kept, dti: inc > 0 ? (c.totalMonthly + kept) / inc * 100 : 0, cltv: refiCltv(sc, c), ct: ct };
+  });
+}
+function refiScenarioPayoffTableHTML() {
+  var rows = refiScenarioRows(); if (!rows.length) return '';
+  var inc = slState().monthlyIncome || 0;
+  var today = refiHousingToday() + refiKeptPayment(null);
+  var th = function(t, al) { return '<th style="text-align:' + (al || 'right') + ';padding:7px 8px;font-size:9.5px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--gray-200);white-space:nowrap">' + t + '</th>'; };
+  var td = function(t, al, color, bold) { return '<td style="text-align:' + (al || 'right') + ';padding:7px 8px;border-bottom:1px solid var(--gray-100,#F3F4F6);white-space:nowrap;' + (color ? 'color:' + color + ';' : '') + (bold ? 'font-weight:800;' : '') + '">' + t + '</td>'; };
+  var body = rows.map(function(r) {
+    var chg = today - r.total;
+    var cash = r.ct.mortgagePayoff > 0 ? (r.ct.cashToTable > 0.5 ? fmtDollar(r.ct.cashToTable) + ' from borrower' : fmtDollar(Math.abs(r.ct.cashToTable)) + ' to borrower') : '\u2014';
+    return '<tr>' +
+      td('<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + r.sc.color + ';margin-right:6px"></span>' + escHtml(scDisplayName(r.sc)), 'left', 'var(--navy)', true) +
+      td(fmtDollar(r.c.totalLoan)) +
+      td(r.sp.paid.length + ' \u00b7 ' + fmtDollar(r.sp.paidBalance)) +
+      td(fmtDollar(r.c.totalMonthly)) +
+      td(fmtDollar(r.kept)) +
+      td(fmtDollar(r.total)) +
+      td((chg >= 0 ? '\u2212' : '+') + fmtDollar(Math.abs(chg)), 'right', chg >= 0 ? 'var(--green-ok,#059669)' : '#B91C1C', true) +
+      td(inc > 0 ? r.dti.toFixed(2) + '%' : '\u2014', 'right', 'var(--navy)', true) +
+      td(r.cltv > 0 ? r.cltv.toFixed(2) + '%' : '\u2014') +
+      td(cash, 'right', r.ct.cashToTable > 0.5 && r.ct.mortgagePayoff > 0 ? '#B45309' : 'var(--navy)') +
+      '</tr>';
+  }).join('');
+  return '<div style="margin-top:14px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);overflow-x:auto">' +
+    '<div style="padding:10px 12px 4px;font-family:var(--font-h);font-size:9.5px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.07em">By scenario (each scenario\u2019s own payoffs)</div>' +
+    '<table style="width:100%;border-collapse:collapse;font-family:var(--font-h);font-size:11.5px;color:var(--gray-700)"><thead><tr>' +
+    th('Scenario', 'left') + th('Loan') + th('Pays Off') + th('New Housing Pmt') + th('Debts Kept /mo') + th('Total /mo') + th('vs Today') + th('Back End DTI') + th('CLTV') + th('Cash at Closing') +
+    '</tr></thead><tbody>' + body + '</tbody></table>' +
+    '<div style="padding:6px 12px 10px;font-family:var(--font-h);font-size:10.5px;color:var(--gray-400)">Today: ' + fmtDollar(today) + '/mo housing + debts. Choose each scenario\u2019s payoffs on its card on the Scenarios tab.</div></div>';
+}
+function refiAppendDebtExtras(panel) {
+  if (appState.purpose !== 'refi' || !panel) return;
+  var inc = slState().monthlyIncome || 0;
+  var housing = refiHousingToday();
+  var allOther = refiKeptPayment(null);
+  var keptTab = 0;
+  (appState.debts || []).forEach(function(d) { if (d.typeKey !== 'first_mortgage' && !d.included) keptTab += (d.payment || 0); });
+  var primary = (appState.scenarios || []).find(function(s) { return !s.isCurrentLoan; });
+  var newHousing = primary ? calcScenario(primary).totalMonthly : 0;
+  var v = appState.appraisedValue || appState.purchasePrice || 0;
+  var first = refiFirstBalance(), liens = 0;
+  (appState.debts || []).forEach(function(d) { if (slIsLienType(d.typeKey) && d.balance > 0) liens += d.balance; });
+  var stat = function(l, val, sub, hl) { return '<div style="background:#fff;border:1px solid ' + (hl ? 'var(--teal)' : 'var(--gray-200)') + ';border-radius:var(--radius);padding:12px 14px' + (hl ? ';box-shadow:inset 3px 0 0 var(--teal)' : '') + '"><div style="font-family:var(--font-h);font-size:9.5px;font-weight:700;color:' + (hl ? 'var(--teal)' : 'var(--gray-500)') + ';text-transform:uppercase;letter-spacing:.07em">' + l + '</div><div style="font-family:var(--font-h);font-size:18px;font-weight:800;color:var(--navy);margin-top:2px">' + val + '</div>' + (sub ? '<div style="font-family:var(--font-h);font-size:10px;color:var(--gray-400);margin-top:2px">' + sub + '</div>' : '') + '</div>'; };
+  var noInc = 'Add income on Setup';
+  var dtiNow = inc > 0 ? (housing + allOther) / inc * 100 : 0;
+  var dtiAfter = inc > 0 && primary ? (newHousing + keptTab) / inc * 100 : 0;
+  var html = '<div id="refi-debt-extras" style="margin-top:14px;background:var(--teal-xlt);border:1px solid var(--teal-lt);border-radius:var(--radius);padding:16px 18px">' +
+    '<div style="font-family:var(--font-h);font-size:10px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px">DTI &amp; CLTV</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">' +
+      stat('Back End DTI Today', inc > 0 ? dtiNow.toFixed(2) + '%' : noInc, inc > 0 ? fmtDollar(housing + allOther) + '/mo on ' + fmtDollar(inc) + '/mo income' : '') +
+      stat('Back End DTI After Payoffs', inc > 0 && primary ? dtiAfter.toFixed(2) + '%' : (inc > 0 ? 'Add a scenario' : noInc), inc > 0 && primary ? 'With ' + escHtml(scDisplayName(primary)) + ' + debts kept' : '', true) +
+      stat('Current LTV', v > 0 && first > 0 ? (first / v * 100).toFixed(2) + '%' : '\u2014', first > 0 ? 'Current loan ' + fmtDollar(first) : 'Add the current loan on Setup') +
+      stat('Current CLTV', v > 0 && first > 0 ? ((first + liens) / v * 100).toFixed(2) + '%' : '\u2014', liens > 0 ? 'Incl. ' + fmtDollar(liens) + ' in 2nd liens' : 'No 2nd liens entered', true) +
+    '</div>' + refiScenarioPayoffTableHTML() + '</div>';
+  var old = document.getElementById('refi-debt-extras'); if (old) old.remove();
+  panel.insertAdjacentHTML('beforeend', html);
+}
+
+// ── Borrower proposal helpers (refi) ────────────────────────────────────────
+function refiProposalCashRow(calcs) {
+  var any = false;
+  var vals = calcs.map(function(c, i) {
+    var sc = appState.scenarios[i];
+    if (!sc || sc.isCurrentLoan) return '\u2014';
+    var r = refiCashToTable(sc, c);
+    if (!(r.mortgagePayoff > 0)) return '\u2014';
+    any = true;
+    if (r.cashToTable > 0.5) return '<span style="color:var(--red)">' + fmtDollar(r.cashToTable) + '</span><div style="font-size:11px;color:var(--warm-gray);font-family:Montserrat,sans-serif;font-weight:400">due from you</div>';
+    return fmtDollar(Math.abs(r.cashToTable)) + '<div style="font-size:11px;color:var(--warm-gray);font-family:Montserrat,sans-serif;font-weight:400">to you</div>';
+  });
+  return any ? { label: 'Cash at Closing', hl: true, vals: vals } : null;
+}
+function refiProposalCltvRow(calcs, homeVal) {
+  var liens = 0; (appState.debts || []).forEach(function(d) { if (slIsLienType(d.typeKey) && d.balance > 0) liens += d.balance; });
+  if (!(liens > 0) || !(homeVal > 0)) return null;
+  return { label: 'Combined LTV', hl: false, vals: calcs.map(function(c, i) { var sc = appState.scenarios[i]; var v = sc ? refiCltv(sc, c) : 0; return v > 0 ? v.toFixed(2) + '%' : '\u2014'; }) };
+}
+function refiSelectorCashLine(sc, c) {
+  var r = refiCashToTable(sc, c);
+  if (!(r.mortgagePayoff > 0)) return '';
+  var due = r.cashToTable > 0.5;
+  return '<div class="b-sc-savings' + (due ? ' neg' : ' pos') + '">' + (due ? 'Cash due from you at closing: ' + fmtDollar(r.cashToTable) : 'Cash to you at closing: ' + fmtDollar(Math.abs(r.cashToTable))) + '</div>';
+}
+function refiAnyCustomPayoffs() {
+  return (appState.scenarios || []).some(function(sc) {
+    if (sc.isCurrentLoan) return false;
+    var o = sc.payoffOverrides || {};
+    return refiPool().some(function(d) { return Object.prototype.hasOwnProperty.call(o, d.id) && !!o[d.id] !== !!d.included; });
+  });
+}
+function refiDcScenarios(dcCurrentTotal) {
+  return (appState.scenarios || []).filter(function(s) { return !s.isCurrentLoan; }).map(function(sc) {
+    var c = calcScenario(sc), sp = scSplit(sc);
+    var firsts = (appState.debts || []).filter(function(d) { return d.typeKey === 'first_mortgage' && d.included && d.balance > 0; });
+    var paid = firsts.concat(sp.paid);
+    var keptPmt = 0;
+    (appState.debts || []).forEach(function(d) { if (paid.indexOf(d) === -1) keptPmt += (d.payment || 0); });
+    return { key: 'sc' + sc.id, title: scDisplayName(sc), desc: 'Pays off ' + sp.paid.length + ' of ' + sp.pool.length + ' debt' + (sp.pool.length === 1 ? '' : 's') + (sp.paid.length ? ': ' + sp.paid.map(function(d) { return d.creditor || debtTypeMeta(d.typeKey).label; }).join(', ') : '') + '.',
+      debts: paid, monthlySavings: dcCurrentTotal - (c.pi + keptPmt), newPI: c.pi, loan: c.totalLoan };
+  });
+}
+
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  SECOND LIEN MODULE (HELOC / HELOAN)
@@ -9400,23 +9976,27 @@ var SL_DEFAULT_DTI = 45;
 function slNewState() {
   return {
     first: { balance: 0, payment: 0, rate: 0, remainingTermMonths: 0 },
+    second: slNewSecond(),
     monthlyIncome: 0,
     options: [slNewOption(1, 0), slNewOption(2, 1)],
     nextOptId: 3
   };
 }
+function slNewSecond() { return { has: false, type: 'heloc', lender: '', balance: 0, payment: 0, rate: 0, payoff: true }; }
+function slIsLienType(t) { return t === 'heloc' || t === 'second_mortgage'; }
 function slNewOption(id, colorIdx) {
   return {
     id: id, name: '', lender: '', product: 'heloc',
     amount: 0, draw: 0, rate: 9.5, term: 360,
     drawYears: 10, repayYears: 20, annualCap: 2, lifetimeCap: 18,
-    points: 0, maxCltv: SL_DEFAULT_CLTV, maxDti: SL_DEFAULT_DTI, payoff: true,
+    points: 0, maxCltv: SL_DEFAULT_CLTV, maxDti: SL_DEFAULT_DTI, payoff: true, payoffOverrides: {},
     color: SC_COLORS[colorIdx % SC_COLORS.length]
   };
 }
 function slState() {
   if (!appState.sl) appState.sl = slNewState();
   if (!appState.sl.first) appState.sl.first = { balance: 0, payment: 0, rate: 0, remainingTermMonths: 0 };
+  if (!appState.sl.second) appState.sl.second = slNewSecond();
   if (!appState.sl.options || !appState.sl.options.length) appState.sl.options = [slNewOption(1, 0), slNewOption(2, 1)];
   if (!appState.sl.nextOptId) appState.sl.nextOptId = appState.sl.options.length + 1;
   return appState.sl;
@@ -9434,12 +10014,97 @@ function slFmtCents(n) { if (!n && n !== 0) return '\u2014'; return '$' + (Math.
 // ── Setup sync ──────────────────────────────────────────────────────────────
 function slSyncSetup() {
   var sl = slState();
+  if (!slIsActive()) { slSyncSecondOnly(); return; }
   sl.first.balance = slVal('sl-first-balance');
   sl.first.payment = slVal('sl-first-payment');
   sl.first.rate = slVal('sl-first-rate');
   sl.first.remainingTermMonths = Math.round(slVal('sl-first-rem'));
   sl.monthlyIncome = slVal('sl-income');
+  slSyncSecondOnly();
   slUpdateSetupSummary();
+}
+function slSyncSecondOnly() {
+  var sl = slState();
+  var cb = document.getElementById('sl-second-has');
+  if (cb) {
+    var s2 = sl.second;
+    s2.has = !!cb.checked;
+    s2.type = (document.getElementById('sl-second-type') || {}).value || 'heloc';
+    s2.lender = (document.getElementById('sl-second-lender') || {}).value || '';
+    s2.balance = slVal('sl-second-balance');
+    s2.payment = slVal('sl-second-payment');
+    s2.rate = slVal('sl-second-rate');
+    var po = document.getElementById('sl-second-payoff'); if (po) s2.payoff = !!po.checked;
+    var box = document.getElementById('sl-second-fields'); if (box) box.style.display = s2.has ? 'block' : 'none';
+    slSyncSecondDebt();
+  }
+  if (appState.purpose === 'refi') { refiRenderLienSummary(); try { renderScenariosGrid(); } catch (e) {} }
+}
+// The Setup 2nd lien lives in the debt list as one linked lien row, so it
+// gets the same payoff / keep controls (tab-wide and per option) as any
+// other liability. Edits on either side flow to the other.
+function slSecondDebt() { var a = appState.debts || []; for (var i = 0; i < a.length; i++) if (a[i]._setup2nd) return a[i]; return null; }
+function slSyncSecondDebt() {
+  var s2 = slState().second;
+  var row = slSecondDebt();
+  var want = s2.has && (s2.balance > 0 || s2.payment > 0);
+  if (!want) {
+    if (row) appState.debts = appState.debts.filter(function(d) { return d !== row; });
+  } else {
+    if (!row) { row = newDebt({ included: true, _setup2nd: true }); appState.debts.unshift(row); }
+    row.included = s2.payoff !== false;
+    row.typeKey = s2.type === 'second_mortgage' ? 'second_mortgage' : 'heloc';
+    row.creditor = s2.lender || '';
+    row.balance = s2.balance || 0;
+    row.payment = s2.payment || 0;
+    row.rate = s2.rate || debtTypeMeta(row.typeKey).defRate;
+    row.rateEstimated = !s2.rate;
+  }
+  try { renderDebtList(); renderDebtSummary(); } catch (e) {}
+}
+function slSecondFromDebt(d) {
+  var s2 = slState().second;
+  if (!slIsLienType(d.typeKey)) { d._setup2nd = false; s2.has = false; }
+  else {
+    s2.has = true;
+    s2.type = d.typeKey;
+    s2.lender = d.creditor || '';
+    s2.balance = d.balance || 0;
+    s2.payment = d.payment || 0;
+    s2.rate = d.rateEstimated ? 0 : (d.rate || 0);
+    s2.payoff = !!d.included;
+  }
+  slFillSecond();
+  slUpdateSetupSummary();
+  refiRenderLienSummary();
+}
+function slSecondUnlink() {
+  var s2 = slState().second;
+  s2.has = false;
+  slFillSecond();
+  slUpdateSetupSummary();
+}
+function slFillSecond() {
+  var s2 = slState().second;
+  var cb = document.getElementById('sl-second-has'); if (!cb) return;
+  cb.checked = !!s2.has;
+  var t = document.getElementById('sl-second-type'); if (t) t.value = s2.type || 'heloc';
+  var l = document.getElementById('sl-second-lender'); if (l) l.value = s2.lender || '';
+  slSetVal('sl-second-balance', s2.balance || '');
+  slSetVal('sl-second-payment', s2.payment || '');
+  slSetVal('sl-second-rate', s2.rate || '');
+  var po = document.getElementById('sl-second-payoff'); if (po) po.checked = s2.payoff !== false;
+  var box = document.getElementById('sl-second-fields'); if (box) box.style.display = s2.has ? 'block' : 'none';
+  if (window.formatAllMoneyInputs) window.formatAllMoneyInputs();
+}
+// Small note under each debt card in second lien mode.
+function slDebtRowNote(d) {
+  if (appState.purpose === 'refi' && slIsLienType(d.typeKey)) return '<div style="margin-top:8px;font-family:var(--font-h);font-size:10.5px;line-height:1.4;border-radius:6px;padding:5px 8px;color:var(--teal-dark,#02292F);background:var(--teal-xlt);border:1px solid var(--teal-lt)">Lien: counts toward CLTV' + (d._setup2nd ? ' \u00b7 linked to the 2nd lien on Setup' : '') + '. Unchecked = stays in place behind the new loan.</div>';
+  if (!slIsActive()) return '';
+  var st = 'margin-top:8px;font-family:var(--font-h);font-size:10.5px;line-height:1.4;border-radius:6px;padding:5px 8px;';
+  if (d.typeKey === 'first_mortgage') return '<div style="' + st + 'color:#92400E;background:#FFFBEB;border:1px solid #FDE68A">Ignored here: the first mortgage comes from Setup. For a subordinate lien, set the type to HELOC or 2nd Mortgage / HELOAN.</div>';
+  if (slIsLienType(d.typeKey)) return '<div style="' + st + 'color:var(--teal-dark,#02292F);background:var(--teal-xlt);border:1px solid var(--teal-lt)">Lien: counts toward CLTV' + (d._setup2nd ? ' \u00b7 linked to the 2nd lien on Setup' : '') + '</div>';
+  return '';
 }
 function slFillSetup() {
   var sl = slState();
@@ -9449,6 +10114,7 @@ function slFillSetup() {
   slSetVal('sl-first-rem', sl.first.remainingTermMonths || '');
   slSetVal('sl-income', sl.monthlyIncome || '');
   if (window.formatAllMoneyInputs) window.formatAllMoneyInputs();
+  slFillSecond();
   slUpdateSetupSummary();
 }
 function slFirstLienFromExtract(ex) {
@@ -9473,16 +10139,18 @@ function slUpdateSetupSummary() {
   var el = document.getElementById('sl-setup-summary'); if (!el) return;
   var sl = slState();
   var v = appState.appraisedValue || parseFloat(val('appraisedValue')) || 0;
-  if (!v || !sl.first.balance) { el.innerHTML = '<span style="color:var(--gray-400)">Enter the property value and first mortgage balance to see available equity.</span>'; return; }
+  if (!v || !sl.first.balance) { el.innerHTML = '<span style="color:var(--gray-400)">Enter the property value and first mortgage balance to see LTV, CLTV and available equity.</span>'; return; }
+  var d = slDebtSplit();
   var ltv = sl.first.balance / v * 100;
-  var eq = v - sl.first.balance;
-  var at80 = Math.max(0, v * 0.80 - sl.first.balance);
-  var at85 = Math.max(0, v * 0.85 - sl.first.balance);
-  var at90 = Math.max(0, v * 0.90 - sl.first.balance);
-  var cell = function(l, x) { return '<div><div style="font-size:9.5px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.06em">' + l + '</div><div style="font-size:15px;font-weight:800;color:var(--navy)">' + x + '</div></div>'; };
+  var cltv = (sl.first.balance + d.allLienBalance) / v * 100;
+  var eq = v - sl.first.balance - d.allLienBalance;
+  var base = sl.first.balance + d.keptLienBalance;
+  var avail = function(p) { return Math.max(0, v * p - base); };
+  var cell = function(l, x, hl) { return '<div><div style="font-size:9.5px;font-weight:700;color:' + (hl ? 'var(--teal)' : 'var(--gray-500)') + ';text-transform:uppercase;letter-spacing:.06em">' + l + '</div><div style="font-size:15px;font-weight:800;color:var(--navy)">' + x + '</div></div>'; };
   el.innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;font-family:var(--font-h)">' +
-    cell('Current LTV', slFmtPct(ltv)) + cell('Total Equity', fmtDollar(eq)) +
-    cell('Available to 80% CLTV', fmtDollar(at80)) + cell('Available to 85% CLTV', fmtDollar(at85)) + cell('Available to 90% CLTV', fmtDollar(at90)) + '</div>';
+    cell('Current LTV', slFmtPct(ltv), true) + cell('Current CLTV', slFmtPct(cltv), true) + cell('Total Equity', fmtDollar(eq)) +
+    cell('Max New Lien @ 80% CLTV', fmtDollar(avail(0.80))) + cell('Max New Lien @ 85% CLTV', fmtDollar(avail(0.85))) + cell('Max New Lien @ 90% CLTV', fmtDollar(avail(0.90))) + '</div>' +
+    (d.allLienBalance > 0 ? '<div style="margin-top:10px;font-size:11px;color:var(--gray-500);line-height:1.5">Existing 2nd liens: ' + fmtDollar(d.allLienBalance) + (d.allLienBalance - d.keptLienBalance > 0 ? ' (' + fmtDollar(d.allLienBalance - d.keptLienBalance) + ' selected for payoff)' : ' (kept in place)') + '. Max new lien assumes liens selected for payoff on the Debt Payoff tab are paid off.</div>' : '');
 }
 
 // ── Debts in second lien mode ───────────────────────────────────────────────
@@ -9492,18 +10160,27 @@ function slUpdateSetupSummary() {
 function slDebts() {
   return (appState.debts || []).filter(function(d) { return d.typeKey !== 'first_mortgage' && (d.balance > 0 || d.payment > 0); });
 }
-function slDebtSplit() {
+function slDebtSplit() { return slSplitBy(function(d) { return !!d.included; }); }
+// Each option can pay off its own set of debts. Overrides store only the
+// rows that differ from the Debt Payoff tab, so new debts follow the tab.
+function slOptPaid(opt, d) {
+  if (!opt || !opt.payoff) return false;
+  var o = opt.payoffOverrides || {};
+  return Object.prototype.hasOwnProperty.call(o, d.id) ? !!o[d.id] : !!d.included;
+}
+function slOptSplit(opt) { return slSplitBy(function(d) { return slOptPaid(opt, d); }); }
+function slSplitBy(isPaid) {
   var all = slDebts();
-  var paid = all.filter(function(d) { return d.included; });
-  var kept = all.filter(function(d) { return !d.included; });
+  var paid = all.filter(function(d) { return isPaid(d); });
+  var kept = all.filter(function(d) { return !isPaid(d); });
   var sum = function(arr, k) { var s = 0; for (var i = 0; i < arr.length; i++) s += (arr[i][k] || 0); return s; };
   return {
     all: all, paid: paid, kept: kept,
     paidBalance: sum(paid, 'balance'), paidPayment: sum(paid, 'payment'),
     keptBalance: sum(kept, 'balance'), keptPayment: sum(kept, 'payment'),
     allPayment: sum(all, 'payment'),
-    keptLienBalance: sum(kept.filter(function(d) { return d.typeKey === 'heloc'; }), 'balance'),
-    allLienBalance: sum(all.filter(function(d) { return d.typeKey === 'heloc'; }), 'balance')
+    keptLienBalance: sum(kept.filter(function(d) { return slIsLienType(d.typeKey); }), 'balance'),
+    allLienBalance: sum(all.filter(function(d) { return slIsLienType(d.typeKey); }), 'balance')
   };
 }
 // Interest a debt will cost if the borrower keeps making the current payment.
@@ -9543,12 +10220,13 @@ function slCalcOption(opt) {
   var sl = slState();
   var v = appState.appraisedValue || appState.purchasePrice || 0;
   var debts = slDebtSplit();
+  var os = slOptSplit(opt);
   var isHeloc = opt.product === 'heloc';
   var amount = opt.amount || 0;
   var draw = isHeloc ? ((opt.draw > 0 && opt.draw <= amount) ? opt.draw : amount) : amount;
   var pointsCost = (opt.points || 0) / 100 * amount;
   var fees = slBorrowerFees(amount) + pointsCost;
-  var payoffs = opt.payoff ? debts.paidBalance : 0;
+  var payoffs = os.paidBalance;
   var cashToBorrower = draw - fees - payoffs;
   var remainingLine = isHeloc ? Math.max(0, amount - draw) : 0;
 
@@ -9575,14 +10253,14 @@ function slCalcOption(opt) {
   var escrow = slHousingEscrow();
   var firstPmt = sl.first.payment || 0;
   var currentTotal = firstPmt + escrow + debts.allPayment;
-  var keptDebtPmt = opt.payoff ? debts.keptPayment : debts.allPayment;
+  var keptDebtPmt = os.keptPayment;
   var proposedIO = firstPmt + escrow + keptDebtPmt + pmtIO;
   var proposedAmort = firstPmt + escrow + keptDebtPmt + pmtAmort;
   var proposed = isHeloc ? proposedIO : proposedAmort;
   var savings = currentTotal - proposed;
   var savingsAmort = currentTotal - proposedAmort;
 
-  var liens = sl.first.balance + (opt.payoff ? debts.keptLienBalance : debts.allLienBalance);
+  var liens = sl.first.balance + os.keptLienBalance;
   var cltv = v > 0 ? (liens + amount) / v * 100 : 0;
   var cltvBefore = v > 0 ? (sl.first.balance + debts.allLienBalance) / v * 100 : 0;
   var cltvOk = !(opt.maxCltv > 0) || cltv <= opt.maxCltv + 0.0001;
@@ -9601,7 +10279,7 @@ function slCalcOption(opt) {
   debts.all.forEach(function(d) {
     var x = slDebtInterest(d);
     curDebtInt += x.interest; if (x.capped) curCapped = true; if (x.months > curMaxMonths) curMaxMonths = x.months;
-    if (!(opt.payoff && d.included)) keptInt += x.interest;
+    if (!slOptPaid(opt, d)) keptInt += x.interest;
   });
   var valueNeeded = (opt.maxCltv > 0) ? (liens + amount) / (opt.maxCltv / 100) : 0;
 
@@ -9615,7 +10293,7 @@ function slCalcOption(opt) {
     cltv: cltv, cltvBefore: cltvBefore, cltvOk: cltvOk, valueNeeded: valueNeeded,
     dti: dti, dtiAmort: dtiAmort, dtiBefore: dtiBefore, housingDti: housingDti, dtiOk: dtiOk, hasIncome: inc > 0,
     curDebtInterest: curDebtInt, curCapped: curCapped, curMaxMonths: curMaxMonths, keptInterest: keptInt,
-    proposedDebtInterest: keptInt + newInterest, debts: debts
+    proposedDebtInterest: keptInt + newInterest, debts: debts, split: os
   };
 }
 function slOptDisplayName(opt, idx) {
@@ -9643,7 +10321,7 @@ function slFindOpt(id) { var opts = slState().options; for (var i = 0; i < opts.
 function slUpdateOpt(id, field, value) {
   var opt = slFindOpt(id); if (!opt) return;
   var numeric = ['amount', 'draw', 'rate', 'term', 'drawYears', 'repayYears', 'annualCap', 'lifetimeCap', 'points', 'maxCltv', 'maxDti'];
-  if (field === 'payoff') opt.payoff = !!value;
+  if (field === 'payoff') { opt.payoff = !!value; var pl = document.getElementById('sl-paylist-' + id); if (pl) pl.style.display = opt.payoff ? 'block' : 'none'; }
   else if (numeric.indexOf(field) >= 0) opt[field] = parseFloat(String(value).replace(/[^0-9.\-]/g, '')) || 0;
   else opt[field] = value;
   if (field === 'product') { renderScenariosGrid(); return; }
@@ -9653,6 +10331,48 @@ function slUpdateOpt(id, field, value) {
   if (field === 'draw') opt._drawEdited = true;
   slUpdateOptComputed(id);
   if (window.formatAllMoneyInputs) window.formatAllMoneyInputs();
+}
+function slPayoffPickerHTML(opt) {
+  var id = opt.id;
+  var all = slDebts();
+  var rows = all.length ? all.map(function(d) {
+    var nm = d.creditor || debtTypeMeta(d.typeKey).label;
+    return '<label style="display:flex;align-items:center;gap:6px;padding:4px 0;cursor:pointer;font-family:var(--font-h);font-size:11px;color:var(--gray-700);border-bottom:1px solid var(--gray-100,#F3F4F6)">' +
+      '<input type="checkbox" style="accent-color:var(--teal);flex-shrink:0" ' + (slOptPaid({ payoff: true, payoffOverrides: opt.payoffOverrides }, d) ? 'checked' : '') + ' onchange="slTogglePayoffDebt(' + id + ',' + d.id + ',this.checked)">' +
+      '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + escHtml(nm) + '">' + escHtml(nm) + (slIsLienType(d.typeKey) ? ' <span style="font-size:9px;font-weight:700;color:var(--teal)">LIEN</span>' : '') + '</span>' +
+      '<span style="font-weight:700;color:var(--navy)">' + fmtDollar(d.balance) + '</span>' +
+      '<span style="color:var(--gray-400);font-size:10px;min-width:62px;text-align:right">' + slFmtCents(d.payment) + '/mo</span></label>';
+  }).join('') : '<div style="font-family:var(--font-h);font-size:11px;color:var(--gray-400);padding:6px 0">No debts entered on the Debt Payoff tab.</div>';
+  return '<div class="sc-row"><div style="grid-column:1/-1;padding-top:2px">' +
+    '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-family:var(--font-h);font-size:11px;font-weight:700;color:var(--gray-700)"><input type="checkbox" ' + (opt.payoff ? 'checked' : '') + ' style="accent-color:var(--teal)" onchange="slUpdateOpt(' + id + ',\'payoff\',this.checked)"> Pay off debts with this option</label>' +
+    '<details id="sl-paylist-' + id + '" style="display:' + (opt.payoff ? 'block' : 'none') + ';margin-top:6px;border:1px solid var(--gray-200);border-radius:6px;background:var(--gray-50);padding:0 8px">' +
+      '<summary style="cursor:pointer;padding:7px 0;font-family:var(--font-h);font-size:10.5px;color:var(--gray-600,#4B5563);display:flex;align-items:center;gap:6px;list-style:none"><span style="color:var(--teal);font-weight:800">\u25BE</span><span id="sl-paysum-' + id + '" style="flex:1"></span>' +
+        '<button type="button" id="sl-payreset-' + id + '" onclick="event.preventDefault();event.stopPropagation();slResetPayoffs(' + id + ')" style="display:none;border:none;background:none;color:var(--teal);font-family:var(--font-h);font-size:10px;font-weight:700;cursor:pointer;padding:0;text-decoration:underline">Match Debt Payoff tab</button></summary>' +
+      '<div style="max-height:200px;overflow:auto;padding-bottom:6px">' + rows + '</div>' +
+    '</details></div></div>';
+}
+function slTogglePayoffDebt(optId, debtId, checked) {
+  var opt = slFindOpt(optId); if (!opt) return;
+  var d = null; (appState.debts || []).forEach(function(x) { if (x.id === debtId) d = x; });
+  if (!d) return;
+  if (!opt.payoffOverrides) opt.payoffOverrides = {};
+  if (!!checked === !!d.included) delete opt.payoffOverrides[debtId];
+  else opt.payoffOverrides[debtId] = !!checked;
+  slUpdateOptComputed(optId);
+}
+function slResetPayoffs(optId) {
+  var opt = slFindOpt(optId); if (!opt) return;
+  opt.payoffOverrides = {};
+  renderScenariosGrid();
+}
+function slRefreshPayoffSummary(id) {
+  var opt = slFindOpt(id); if (!opt) return;
+  var el = document.getElementById('sl-paysum-' + id); if (!el) return;
+  var sp = slSplitBy(function(d) { return slOptPaid({ payoff: true, payoffOverrides: opt.payoffOverrides }, d); });
+  var custom = false; var o = opt.payoffOverrides || {};
+  sp.all.forEach(function(d) { if (Object.prototype.hasOwnProperty.call(o, d.id) && !!o[d.id] !== !!d.included) custom = true; });
+  el.innerHTML = '<b style="color:var(--navy)">' + sp.paid.length + ' of ' + sp.all.length + '</b> debts paid off \u00b7 ' + fmtDollar(sp.paidBalance) + (custom ? ' <span style="font-size:9px;font-weight:700;color:#92400E;background:#FFFBEB;border:1px solid #FDE68A;border-radius:3px;padding:1px 4px">CUSTOM</span>' : ' <span style="color:var(--gray-400)">(Debt Payoff tab)</span>');
+  var rb = document.getElementById('sl-payreset-' + id); if (rb) rb.style.display = custom ? 'inline' : 'none';
 }
 function slUpdateOptName(id, v) { var opt = slFindOpt(id); if (opt) { opt.name = v; } }
 function slUpdateOptComputed(id) {
@@ -9669,7 +10389,10 @@ function slUpdateOptComputed(id) {
   }
   set('fees', fmtDollar(c.fees));
   set('payoffs', c.payoffs > 0 ? fmtDollar(c.payoffs) : '\u2014');
-  set('cash', fmtDollar(c.cashToBorrower), c.cashToBorrower < 0 ? '#B91C1C' : 'var(--navy)');
+  set('cash', fmtDollar(Math.abs(c.cashToBorrower)), c.cashToBorrower < 0 ? '#B45309' : 'var(--navy)');
+  var cashEl = document.getElementById('sl-cash-' + id);
+  if (cashEl && cashEl.previousElementSibling) cashEl.previousElementSibling.textContent = c.cashToBorrower < 0 ? 'Cash from Borrower' : 'Cash to Borrower';
+  slRefreshPayoffSummary(id);
   set('remline', c.isHeloc ? fmtDollar(c.remainingLine) : '\u2014');
   set('cltv', (c.cltv > 0 ? slFmtPct(c.cltv) : '\u2014') + (opt.maxCltv > 0 ? ' / ' + slFmtPct(opt.maxCltv, 0) : ''), c.cltvOk ? 'var(--green-ok)' : '#B91C1C');
   var dtiTxt = c.hasIncome ? (c.isHeloc ? slFmtPct(c.dti) + ' / ' + slFmtPct(c.dtiAmort) : slFmtPct(c.dti)) : 'add income';
@@ -9682,9 +10405,13 @@ function slUpdateOptComputed(id) {
     var problems = [];
     if (!c.cltvOk) problems.push('CLTV over ' + slFmtPct(opt.maxCltv, 0) + (c.valueNeeded > 0 ? ' (needs value of ' + fmtDollar(c.valueNeeded) + ')' : ''));
     if (c.hasIncome && !c.dtiOk) problems.push('DTI over ' + slFmtPct(opt.maxDti, 0));
-    if (c.cashToBorrower < 0) problems.push('Proceeds short by ' + fmtDollar(Math.abs(c.cashToBorrower)));
     if (problems.length) { flag.style.display = 'block'; flag.innerHTML = '&#9888; ' + problems.join(' &middot; '); }
     else { flag.style.display = 'none'; flag.innerHTML = ''; }
+  }
+  var info = document.getElementById('sl-info-' + id);
+  if (info) {
+    if (c.cashToBorrower < 0) { info.style.display = 'block'; info.textContent = 'Borrower brings ' + fmtDollar(Math.abs(c.cashToBorrower)) + ' to closing. The proposal will show this as cash due from them.'; }
+    else { info.style.display = 'none'; info.textContent = ''; }
   }
 }
 function slRenderHeaderBar() {
@@ -9699,8 +10426,9 @@ function slRenderHeaderBar() {
       box('Property Value', v > 0 ? fmtDollar(v) : '\u2014', true) +
       box('First Mortgage', sl.first.balance > 0 ? fmtDollar(sl.first.balance) + ' at ' + slFmtPct(sl.first.rate, 3) : '\u2014') +
       box('Existing 2nd Liens', debts.allLienBalance > 0 ? fmtDollar(debts.allLienBalance) : 'None') +
+      box('Current LTV', v > 0 && sl.first.balance > 0 ? slFmtPct(sl.first.balance / v * 100) : '\u2014') +
       box('Current CLTV', cltv > 0 ? slFmtPct(cltv) : '\u2014') +
-      box('Debts Selected for Payoff', debts.paid.length ? debts.paid.length + ' (' + fmtDollar(debts.paidBalance) + ', ' + slFmtCents(debts.paidPayment) + '/mo)' : 'None') +
+      box('Selected on Debt Payoff Tab', debts.paid.length ? debts.paid.length + ' (' + fmtDollar(debts.paidBalance) + ', ' + slFmtCents(debts.paidPayment) + '/mo)' : 'None') +
       '<div style="flex:1"></div>' +
       '<button class="btn btn-ghost btn-sm" onclick="showTab(\'setup\')">Edit Setup</button>' +
       '<button class="btn btn-ghost btn-sm" onclick="showTab(\'debts\')">Edit Debts</button>' +
@@ -9730,7 +10458,7 @@ function slRenderCards(grid) {
       (isH ? '<div class="sc-row"><div>' + lbl('Draw Period (I/O)') + num(id, 'drawYears', opt.drawYears, 'yrs') + '</div><div>' + lbl('Repayment Period') + num(id, 'repayYears', opt.repayYears, 'yrs') + '</div></div>' +
              '<div class="sc-row"><div>' + lbl('Annual Rate Cap') + pct(id, 'annualCap', opt.annualCap, '0.25') + '</div><div>' + lbl('Lifetime Rate Cap') + pct(id, 'lifetimeCap', opt.lifetimeCap, '0.25') + '</div></div>' : '') +
       '<div class="sc-row"><div>' + lbl('Max CLTV') + pct(id, 'maxCltv', opt.maxCltv, '1') + '</div><div>' + lbl('Max DTI (back end)') + pct(id, 'maxDti', opt.maxDti, '1') + '</div></div>' +
-      '<div class="sc-row"><div style="grid-column:1/-1;display:flex;align-items:center;gap:8px;padding-top:2px"><label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-family:var(--font-h);font-size:11px;color:var(--gray-700)"><input type="checkbox" ' + (opt.payoff ? 'checked' : '') + ' style="accent-color:var(--teal)" onchange="slUpdateOpt(' + id + ',\'payoff\',this.checked)"> Pay off the debts selected on the Debt Payoff tab</label></div></div>' +
+      slPayoffPickerHTML(opt) +
       '<div class="sc-divider"></div><div class="sc-computed">' +
         (isH ? '<div class="sc-computed-row"><span class="sc-computed-label">Interest Only Payment</span><span class="sc-computed-val highlight" id="sl-pmt-' + id + '">\u2014</span></div>' +
                '<div class="sc-computed-row"><span class="sc-computed-label">Fully Amortized Payment</span><span class="sc-computed-val" id="sl-pmt2-' + id + '">\u2014</span></div>' +
@@ -9744,6 +10472,7 @@ function slRenderCards(grid) {
         row('dti-' + id, 'DTI' + (isH ? ' (I/O / Amortized)' : '')) +
         row('save-' + id, 'Monthly Cash Flow Change', true) +
         (isH ? '<div class="sc-computed-row" style="font-size:10px;color:var(--gray-400);font-family:var(--font-h);justify-content:flex-end;padding-top:2px;margin-top:0"><span id="sl-save2-' + id + '"></span></div>' : '') +
+        '<div id="sl-info-' + id + '" style="display:none;margin-top:8px;font-family:var(--font-h);font-size:10.5px;font-weight:600;color:#92400E;background:#FFFBEB;border:1px solid #FDE68A;border-radius:6px;padding:6px 8px;line-height:1.4"></div>' +
         '<div id="sl-flag-' + id + '" style="display:none;margin-top:8px;font-family:var(--font-h);font-size:10.5px;font-weight:600;color:#B91C1C;background:#FEF2F2;border:1px solid #FECACA;border-radius:6px;padding:6px 8px;line-height:1.4"></div>' +
       '</div></div>';
     div.innerHTML = html;
@@ -9760,19 +10489,65 @@ function slRenderDebtSummary() {
   var d = slDebtSplit();
   var sl = slState();
   var inc = sl.monthlyIncome || 0;
-  var current = sl.first.payment + slHousingEscrow() + d.allPayment;
-  var stat = function(l, v, sub) { return '<div style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:12px 14px"><div style="font-family:var(--font-h);font-size:9.5px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.07em">' + l + '</div><div style="font-family:var(--font-h);font-size:18px;font-weight:800;color:var(--navy);margin-top:2px">' + v + '</div>' + (sub ? '<div style="font-family:var(--font-h);font-size:10px;color:var(--gray-400);margin-top:2px">' + sub + '</div>' : '') + '</div>'; };
-  var lienNote = d.allLienBalance > 0 ? ' Existing HELOC rows count as subordinate liens for CLTV; checking one pays it off with the new loan.' : '';
+  var v = appState.appraisedValue || appState.purchasePrice || 0;
+  var base = sl.first.payment + slHousingEscrow();
+  var current = base + d.allPayment;
+  var after = base + d.keptPayment;
+  var stat = function(l, val, sub, hl) { return '<div style="background:#fff;border:1px solid ' + (hl ? 'var(--teal)' : 'var(--gray-200)') + ';border-radius:var(--radius);padding:12px 14px' + (hl ? ';box-shadow:inset 3px 0 0 var(--teal)' : '') + '"><div style="font-family:var(--font-h);font-size:9.5px;font-weight:700;color:' + (hl ? 'var(--teal)' : 'var(--gray-500)') + ';text-transform:uppercase;letter-spacing:.07em">' + l + '</div><div style="font-family:var(--font-h);font-size:18px;font-weight:800;color:var(--navy);margin-top:2px">' + val + '</div>' + (sub ? '<div style="font-family:var(--font-h);font-size:10px;color:var(--gray-400);margin-top:2px">' + sub + '</div>' : '') + '</div>'; };
+  var dtiNow = inc > 0 ? current / inc * 100 : 0;
+  var dtiAfter = inc > 0 ? after / inc * 100 : 0;
+  var ltv = v > 0 && sl.first.balance > 0 ? sl.first.balance / v * 100 : 0;
+  var cltv = v > 0 ? (sl.first.balance + d.allLienBalance) / v * 100 : 0;
+  var cltvAfter = v > 0 ? (sl.first.balance + d.keptLienBalance) / v * 100 : 0;
+  var noInc = 'Add income on Setup';
+  var noVal = 'Add value + 1st on Setup';
+
+  // Per option: what DTI / CLTV look like with that option's payoffs and new payment
+  var optRows = '';
+  var opts = sl.options || [];
+  if (opts.length) {
+    var th = function(t, al) { return '<th style="text-align:' + (al || 'right') + ';padding:7px 8px;font-size:9.5px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--gray-200);white-space:nowrap">' + t + '</th>'; };
+    var td = function(t, al, color, bold) { return '<td style="text-align:' + (al || 'right') + ';padding:7px 8px;border-bottom:1px solid var(--gray-100,#F3F4F6);white-space:nowrap;' + (color ? 'color:' + color + ';' : '') + (bold ? 'font-weight:800;' : '') + '">' + t + '</td>'; };
+    optRows = opts.map(function(o, i) {
+      var c = slCalcOption(o);
+      var dtiTxt = c.hasIncome ? (c.isHeloc && Math.abs(c.dtiAmort - c.dti) > 0.005 ? slFmtPct(c.dti) + ' / ' + slFmtPct(c.dtiAmort) : slFmtPct(c.dti)) : '\u2014';
+      var ok = c.cltvOk && c.dtiOk;
+      var cash = !(c.amount > 0) ? '\u2014' : c.cashToBorrower < 0 ? fmtDollar(Math.abs(c.cashToBorrower)) + ' from borrower' : fmtDollar(c.cashToBorrower) + ' to borrower';
+      return '<tr>' +
+        td('<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + o.color + ';margin-right:6px"></span>' + escHtml(slOptDisplayName(o, i)), 'left', 'var(--navy)', true) +
+        td(c.amount > 0 ? fmtDollar(c.amount) : '\u2014') +
+        td(c.split.paid.length + ' \u00b7 ' + fmtDollar(c.split.paidBalance)) +
+        td(slFmtCents(c.isHeloc ? c.qualIO : c.pmt)) +
+        td(dtiTxt, 'right', c.hasIncome ? (c.dtiOk ? 'var(--green-ok)' : '#B91C1C') : 'var(--gray-400)', true) +
+        td(v > 0 && c.amount > 0 ? slFmtPct(c.cltv) : '\u2014', 'right', c.amount > 0 ? (c.cltvOk ? 'var(--green-ok)' : '#B91C1C') : 'var(--gray-400)', true) +
+        td(cash, 'right', c.amount > 0 && c.cashToBorrower < 0 ? '#B45309' : 'var(--navy)') +
+        td(c.amount > 0 ? (ok ? '&#10003; Fits' : '&#9888; Review') : '\u2014', 'center', c.amount > 0 ? (ok ? 'var(--green-ok)' : '#B91C1C') : 'var(--gray-400)', true) +
+        '</tr>';
+    }).join('');
+    optRows = '<div style="margin-top:12px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);overflow-x:auto">' +
+      '<div style="padding:10px 12px 4px;font-family:var(--font-h);font-size:9.5px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.07em">With each option (new payment + that option\u2019s payoffs)</div>' +
+      '<table style="width:100%;border-collapse:collapse;font-family:var(--font-h);font-size:11.5px;color:var(--gray-700)"><thead><tr>' +
+      th('Option', 'left') + th('New Lien') + th('Pays Off') + th('Qual. Pmt') + th('Back End DTI') + th('CLTV') + th('Cash at Closing') + th('Check', 'center') +
+      '</tr></thead><tbody>' + optRows + '</tbody></table></div>';
+  }
+
   panel.innerHTML =
     '<div style="background:var(--teal-xlt);border:1px solid var(--teal-lt);border-radius:var(--radius);padding:16px 18px">' +
       '<div style="font-family:var(--font-h);font-size:10px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px">Second Lien Liability Snapshot</div>' +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">' +
         stat('Selected for Payoff', d.paid.length + ' debt' + (d.paid.length === 1 ? '' : 's'), fmtDollar(d.paidBalance) + ' balance, ' + slFmtCents(d.paidPayment) + '/mo') +
         stat('Kept (not paid off)', d.kept.length + ' debt' + (d.kept.length === 1 ? '' : 's'), fmtDollar(d.keptBalance) + ' balance, ' + slFmtCents(d.keptPayment) + '/mo') +
-        stat('Total Monthly Obligations Today', slFmtCents(current), 'First mortgage + taxes/ins/HOA + all debts') +
-        stat('Current Back End DTI', inc > 0 ? slFmtPct(current / inc * 100) : 'Add income on Setup', inc > 0 ? 'on ' + fmtDollar(inc) + '/mo income' : '') +
+        stat('Monthly Obligations Today', slFmtCents(current), 'First mortgage + taxes/ins/HOA + all debts') +
+        stat('Back End DTI Today', inc > 0 ? slFmtPct(dtiNow) : noInc, inc > 0 ? 'on ' + fmtDollar(inc) + '/mo income' : '') +
       '</div>' +
-      '<div style="margin-top:10px;font-family:var(--font-h);font-size:11px;color:var(--gray-500);line-height:1.5">The first mortgage stays in place and is taken from Setup, so a First Mortgage row here is ignored. Each option on the Scenarios tab can choose whether to apply these payoffs.' + lienNote + '</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px">' +
+        stat('Obligations After Payoffs', slFmtCents(after), 'Before the new 2nd lien payment', true) +
+        stat('Back End DTI After Payoffs', inc > 0 ? slFmtPct(dtiAfter) : noInc, inc > 0 ? (dtiNow - dtiAfter > 0.005 ? 'down ' + (dtiNow - dtiAfter).toFixed(2) + ' pts \u00b7 before new lien pmt' : 'before the new lien payment') : '', true) +
+        stat('Current LTV', ltv > 0 ? slFmtPct(ltv) : noVal, ltv > 0 ? 'First mortgage ' + fmtDollar(sl.first.balance) : '') +
+        stat('Current CLTV', cltv > 0 ? slFmtPct(cltv) : noVal, cltv > 0 ? (d.allLienBalance > 0 ? 'Incl. ' + fmtDollar(d.allLienBalance) + ' in 2nd liens' + (d.keptLienBalance !== d.allLienBalance ? ' \u00b7 ' + slFmtPct(cltvAfter) + ' after payoffs' : '') : 'No 2nd liens entered') : '', true) +
+      '</div>' +
+      optRows +
+      '<div style="margin-top:10px;font-family:var(--font-h);font-size:11px;color:var(--gray-500);line-height:1.5">Updates as you check debts on or off. The first mortgage comes from Setup, so a First Mortgage row here is ignored; enter subordinate liens as HELOC or 2nd Mortgage / HELOAN. Each option on the Scenarios tab can pay off a different set of debts.</div>' +
     '</div>';
 }
 
@@ -9807,7 +10582,7 @@ function slRenderAnalysis() {
   prows += '<tr>' + tdl('Initial Draw') + calcs.map(function(c) { return td(c.isHeloc ? fmtDollar(c.draw) : '\u2014'); }).join('') + '</tr>';
   prows += '<tr>' + tdl('Closing Costs &amp; Points') + calcs.map(function(c) { return td('\u2212 ' + fmtDollar(c.fees)); }).join('') + '</tr>';
   prows += '<tr>' + tdl('Debts Paid at Closing') + calcs.map(function(c) { return td(c.payoffs > 0 ? '\u2212 ' + fmtDollar(c.payoffs) : '\u2014'); }).join('') + '</tr>';
-  prows += '<tr style="background:var(--gray-50)">' + tdl('Cash to Borrower') + calcs.map(function(c) { return td(fmtDollar(c.cashToBorrower), true, c.cashToBorrower < 0 ? '#B91C1C' : 'var(--navy)'); }).join('') + '</tr>';
+  prows += '<tr style="background:var(--gray-50)">' + tdl('Cash at Closing') + calcs.map(function(c) { return td(c.cashToBorrower < 0 ? '\u2212' + fmtDollar(Math.abs(c.cashToBorrower)) + '<div style="font-size:10px;font-weight:600">due from borrower</div>' : fmtDollar(c.cashToBorrower) + '<div style="font-size:10px;font-weight:600;color:var(--gray-400)">to borrower</div>', true, c.cashToBorrower < 0 ? '#B45309' : 'var(--navy)'); }).join('') + '</tr>';
   prows += '<tr>' + tdl('Remaining Line Available') + calcs.map(function(c) { return td(c.isHeloc ? fmtDollar(c.remainingLine) : '\u2014'); }).join('') + '</tr>';
   var phead = '<tr><th style="text-align:left">Proceeds</th>' + opts.map(function(o, i) { return th(escHtml(slOptDisplayName(o, i))); }).join('') + '</tr>';
 
@@ -9815,11 +10590,11 @@ function slRenderAnalysis() {
   var grows = '';
   grows += '<tr>' + tdl('Property Value') + calcs.map(function() { return td(v > 0 ? fmtDollar(v) : '\u2014'); }).join('') + '</tr>';
   grows += '<tr>' + tdl('First Mortgage Balance') + calcs.map(function() { return td(fmtDollar(sl.first.balance)); }).join('') + '</tr>';
-  grows += '<tr>' + tdl('Other Liens Remaining') + calcs.map(function(c, i) { var k = opts[i].payoff ? d.keptLienBalance : d.allLienBalance; return td(k > 0 ? fmtDollar(k) : '\u2014'); }).join('') + '</tr>';
+  grows += '<tr>' + tdl('Other Liens Remaining') + calcs.map(function(c, i) { var k = c.split.keptLienBalance; return td(k > 0 ? fmtDollar(k) : '\u2014'); }).join('') + '</tr>';
   grows += '<tr>' + tdl('New Lien') + calcs.map(function(c) { return td(fmtDollar(c.amount)); }).join('') + '</tr>';
   grows += '<tr style="background:var(--gray-50)">' + tdl('CLTV') + calcs.map(function(c, i) { return td(slFmtPct(c.cltv) + '<div style="font-size:10px;color:var(--gray-400);font-weight:500">max ' + slFmtPct(opts[i].maxCltv, 0) + (c.cltvOk ? '' : ' \u00b7 needs value ' + fmtDollar(c.valueNeeded)) + '</div>', true, c.cltvOk ? 'var(--green-ok)' : '#B91C1C'); }).join('') + '</tr>';
   grows += '<tr>' + tdl('Back End DTI') + calcs.map(function(c, i) { return td(c.hasIncome ? two(c, c.dti, c.dtiAmort, slFmtPct) + '<div style="font-size:10px;color:var(--gray-400);font-weight:500">max ' + slFmtPct(opts[i].maxDti, 0) + '</div>' : '<span style="color:var(--gray-400)">add income</span>', false, c.hasIncome ? (c.dtiOk ? 'var(--green-ok)' : '#B91C1C') : ''); }).join('') + '</tr>';
-  grows += '<tr>' + tdl('Guideline Check') + calcs.map(function(c) { var ok = c.cltvOk && c.dtiOk && c.cashToBorrower >= 0; return td(ok ? '&#10003; Fits' : '&#9888; Review', true, ok ? 'var(--green-ok)' : '#B91C1C'); }).join('') + '</tr>';
+  grows += '<tr>' + tdl('Guideline Check') + calcs.map(function(c) { var ok = c.cltvOk && c.dtiOk; return td(ok ? '&#10003; Fits' : '&#9888; Review', true, ok ? 'var(--green-ok)' : '#B91C1C'); }).join('') + '</tr>';
 
   // Interest
   var irows = '';
@@ -9835,9 +10610,9 @@ function slRenderAnalysis() {
   // Debt list
   var dl = '';
   if (d.all.length) {
-    dl = '<table class="fee-tbl" style="width:100%"><thead><tr><th style="text-align:left">Creditor</th><th>Type</th><th style="text-align:right">Balance</th><th style="text-align:right">Payment</th><th style="text-align:right">Rate</th><th style="text-align:right">Months at Min.</th><th>Plan</th></tr></thead><tbody>' +
-      d.all.map(function(x) { var it = slDebtInterest(x); return '<tr style="' + (x.included ? '' : 'opacity:.6') + '"><td>' + escHtml(x.creditor || debtTypeMeta(x.typeKey).label) + '</td><td style="text-align:center">' + escHtml(debtTypeMeta(x.typeKey).label) + '</td><td style="text-align:right">' + fmtDollar(x.balance) + '</td><td style="text-align:right">' + slFmtCents(x.payment) + '</td><td style="text-align:right">' + slFmtPct(x.rate) + '</td><td style="text-align:right">' + (it.capped ? '360+' : it.months || '\u2014') + '</td><td style="text-align:center;font-weight:700;color:' + (x.included ? 'var(--teal)' : 'var(--gray-500)') + '">' + (x.included ? 'Pay off' : 'Keep') + '</td></tr>'; }).join('') +
-      '</tbody></table>';
+    dl = '<div style="overflow-x:auto"><table class="fee-tbl" style="width:100%"><thead><tr><th style="text-align:left">Creditor</th><th>Type</th><th style="text-align:right">Balance</th><th style="text-align:right">Payment</th><th style="text-align:right">Rate</th><th style="text-align:right">Months at Min.</th>' + opts.map(function(o, i) { return '<th style="text-align:center;white-space:nowrap">' + escHtml(slOptDisplayName(o, i)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      d.all.map(function(x) { var it = slDebtInterest(x); var anyPaid = opts.some(function(o) { return slOptPaid(o, x); }); return '<tr style="' + (anyPaid ? '' : 'opacity:.6') + '"><td>' + escHtml(x.creditor || debtTypeMeta(x.typeKey).label) + '</td><td style="text-align:center">' + escHtml(debtTypeMeta(x.typeKey).label) + '</td><td style="text-align:right">' + fmtDollar(x.balance) + '</td><td style="text-align:right">' + slFmtCents(x.payment) + '</td><td style="text-align:right">' + slFmtPct(x.rate) + '</td><td style="text-align:right">' + (it.capped ? '360+' : it.months || '\u2014') + '</td>' + opts.map(function(o) { var p = slOptPaid(o, x); return '<td style="text-align:center;font-weight:700;color:' + (p ? 'var(--teal)' : 'var(--gray-500)') + '">' + (p ? 'Pay off' : 'Keep') + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody></table></div>';
   } else {
     dl = '<div style="font-family:var(--font-h);font-size:12px;color:var(--gray-400)">No liabilities entered. Add them on the Debt Payoff tab to see cash flow and DTI.</div>';
   }
@@ -9848,10 +10623,10 @@ function slRenderAnalysis() {
   wrap.innerHTML =
     card('Second Lien', 'Monthly Cash Flow: Today vs Proposed', 'First mortgage stays in place. Each option shows what the borrower pays every month after payoffs and the new lien payment.',
       '<div style="margin-bottom:16px"><canvas id="sl-chart" height="90"></canvas></div>' + tbl(head, rows)) +
-    card('Proceeds', 'Where the Money Goes', 'Line or loan amount less costs and payoffs. Negative cash means the loan amount is too small for the selected payoffs.', tbl(phead, prows)) +
+    card('Proceeds', 'Where the Money Goes', 'Line or loan amount less costs and payoffs. A negative amount is cash the borrower brings to closing.', tbl(phead, prows)) +
     card('Guidelines', 'LTV, CLTV and DTI', 'Checked against the maximums entered on each option card.', tbl('<tr><th style="text-align:left">Guideline</th>' + opts.map(function(o, i) { return th(escHtml(slOptDisplayName(o, i))); }).join('') + '</tr>', grows)) +
     card('Interest', 'Short and Long Term Interest', 'Debts are projected at the current payment until paid off' + (capped ? '. At least one minimum payment never retires its balance, so that line is capped at 30 years and understates the true cost' : '') + '. HELOC options use the start rate throughout; rate caps are disclosed on the proposal.', tbl(ihead, irows)) +
-    card('Liabilities', 'Debts Entered', 'Pay off applies only to options with the payoff box checked.', dl) +
+    card('Liabilities', 'Debts Entered', 'Each option pays off its own set of debts, chosen on its card on the Scenarios tab.', dl) +
     '<div style="display:flex;gap:12px;justify-content:flex-end;margin-top:4px"><button class="btn btn-ghost btn-sm no-print" onclick="showTab(\'fees\')">\u2190 Back</button><button class="btn btn-yellow no-print" onclick="showTab(\'export\')">Next: Generate Proposal \u2192</button></div>';
 
   slRenderChart(calcs, opts);
@@ -9912,7 +10687,7 @@ function slBuildProposalHTML(ctx) {
   var currentTotal = sl.first.payment + esc + d.allPayment;
   var money2 = function(n) { return slFmtCents(n); };
   var pctS = function(n, dd) { return slFmtPct(n, dd); };
-  var anyPayoff = false; opts.forEach(function(o) { if (o.payoff && d.paid.length) anyPayoff = true; });
+  var anyPayoff = calcs.some(function(c) { return c.payoffs > 0; });
 
   // Hero number: best monthly change among options (I/O payment for HELOC)
   var best = null;
@@ -9920,7 +10695,7 @@ function slBuildProposalHTML(ctx) {
   var anchorHTML = '';
   if (best !== null && calcs.length) {
     if (best > 0) anchorHTML = '<div style="margin-top:28px"><div class="b-label" style="margin-bottom:6px">Up to</div><div style="font-family:Lora,serif;font-size:clamp(44px,6vw,72px);font-weight:500;color:var(--green);line-height:1">+' + money2(best) + '</div><div class="b-label" style="margin-top:8px">more in your pocket every month</div></div>';
-    else anchorHTML = '<div style="margin-top:28px"><div style="font-family:Lora,serif;font-size:clamp(44px,6vw,72px);font-weight:500;color:var(--teal-dark);line-height:1">' + fmtDollar(calcs[0].cashToBorrower) + '</div><div class="b-label" style="margin-top:8px">estimated cash to you at closing</div></div>';
+    else anchorHTML = '<div style="margin-top:28px"><div style="font-family:Lora,serif;font-size:clamp(44px,6vw,72px);font-weight:500;color:var(--teal-dark);line-height:1">' + fmtDollar(Math.abs(calcs[0].cashToBorrower)) + '</div><div class="b-label" style="margin-top:8px">' + (calcs[0].cashToBorrower < 0 ? 'estimated cash due from you at closing' : 'estimated cash to you at closing') + '</div></div>';
   }
 
   var css =
@@ -9975,6 +10750,8 @@ function slBuildProposalHTML(ctx) {
       '<div class="s-kv"><span>First mortgage rate</span><span>' + pctS(sl.first.rate, 3) + '</span></div>' +
       '<div class="s-kv"><span>First mortgage payment</span><span>' + money2(sl.first.payment) + '</span></div>' +
       (esc > 0 ? '<div class="s-kv"><span>Taxes, insurance, HOA</span><span>' + money2(esc) + '</span></div>' : '') +
+      (d.allLienBalance > 0 ? '<div class="s-kv"><span>Existing second lien balance</span><span>' + fmtDollar(d.allLienBalance) + '</span></div>' : '') +
+      (v > 0 && sl.first.balance > 0 ? '<div class="s-kv"><span>Combined loan to value today</span><span>' + pctS((sl.first.balance + d.allLienBalance) / v * 100) + '</span></div>' : '') +
       '<div class="s-kv"><span>Equity in your home</span><span>' + (v > 0 ? fmtDollar(v - sl.first.balance - d.allLienBalance) : '\u2014') + '</span></div>' +
     '</div><div>' +
       '<div class="b-label" style="margin-bottom:12px">Your Other Debts</div>' + debtLines +
@@ -9996,8 +10773,11 @@ function slBuildProposalHTML(ctx) {
       (c.isHeloc ? '<div class="s-kv"><span>Payment after draw period</span><span>' + money2(c.pmtAmort) + ' / mo</span></div>' : '') +
       (c.isHeloc ? '<div class="s-kv"><span>Rate caps</span><span>' + pctS(o.annualCap, 2) + ' per year, ' + pctS(o.lifetimeCap, 2) + ' lifetime</span></div>' : '') +
       '<div class="s-kv"><span>Estimated closing costs</span><span>' + fmtDollar(c.fees) + '</span></div>' +
-      (c.payoffs > 0 ? '<div class="s-kv"><span>Debts paid off at closing</span><span>' + fmtDollar(c.payoffs) + '</span></div>' : '') +
-      '<div class="s-kv hl"><span>Cash to you at closing</span><span>' + fmtDollar(Math.max(0, c.cashToBorrower)) + '</span></div>' +
+      (c.payoffs > 0 ? '<div class="s-kv"><span>Debts paid off at closing</span><span>' + fmtDollar(c.payoffs) + '</span></div>' +
+        '<div style="font-size:11.5px;color:var(--ink-muted);line-height:1.5;padding:2px 0 9px;border-bottom:1px solid var(--line-soft)">' + c.split.paid.map(function(x) { return escHtml(x.creditor || debtTypeMeta(x.typeKey).label); }).join(', ') + '</div>' : '') +
+      (c.cashToBorrower < 0
+        ? '<div class="s-kv hl"><span>Cash you bring to closing</span><span class="s-delta-neg">' + fmtDollar(Math.abs(c.cashToBorrower)) + '</span></div>'
+        : '<div class="s-kv hl"><span>Cash to you at closing</span><span>' + fmtDollar(c.cashToBorrower) + '</span></div>') +
       (c.isHeloc && c.remainingLine > 0 ? '<div class="s-kv"><span>Still available to draw</span><span>' + fmtDollar(c.remainingLine) + '</span></div>' : '') +
       '<div class="s-kv hl"><span>Monthly cash flow change</span><span class="' + (delta >= 0 ? 's-delta-pos' : 's-delta-neg') + '">' + (delta >= 0 ? '+' : '\u2212') + money2(Math.abs(delta)) + '</span></div>' +
       '<div class="s-kv"><span>Over a year</span><span class="' + (delta >= 0 ? 's-delta-pos' : 's-delta-neg') + '">' + (delta >= 0 ? '+' : '\u2212') + fmtDollar(Math.abs(delta) * 12) + '</span></div>';
@@ -10026,7 +10806,7 @@ function slBuildProposalHTML(ctx) {
   r += '<tr>' + tdc('New Second Loan') + tdc('\u2014', 'is-current') + calcs.map(function(c) { return tdc(two(c, c.pmtIO, c.pmtAmort, money2)); }).join('') + '</tr>';
   r += '<tr class="b-row-hl">' + tdc('Total Each Month') + tdc(money2(currentTotal), 'is-current') + calcs.map(function(c) { return tdc(two(c, c.proposedIO, c.proposedAmort, money2)); }).join('') + '</tr>';
   r += '<tr>' + tdc('Monthly Change') + tdc('\u2014', 'is-current') + calcs.map(function(c) { var f = function(x) { return '<span style="color:' + (x >= 0 ? 'var(--green)' : 'var(--red)') + '">' + (x >= 0 ? '+' : '\u2212') + money2(Math.abs(x)) + '</span>'; }; return tdc(two(c, c.savings, c.savingsAmort, f)); }).join('') + '</tr>';
-  r += '<tr>' + tdc('Cash to You') + tdc('\u2014', 'is-current') + calcs.map(function(c) { return tdc(fmtDollar(Math.max(0, c.cashToBorrower))); }).join('') + '</tr>';
+  r += '<tr>' + tdc('Cash at Closing') + tdc('\u2014', 'is-current') + calcs.map(function(c) { return tdc(c.cashToBorrower < 0 ? '<span style="color:var(--red)">' + fmtDollar(Math.abs(c.cashToBorrower)) + '</span><div style="font-size:11px;color:var(--warm-gray);font-family:Montserrat,sans-serif;font-weight:400">due from you</div>' : fmtDollar(c.cashToBorrower) + '<div style="font-size:11px;color:var(--warm-gray);font-family:Montserrat,sans-serif;font-weight:400">to you</div>'); }).join('') + '</tr>';
   html += '<section class="b-section bg-cream-deep"><div class="b-section-inner">' +
     '<span class="b-eyebrow">Monthly Cash Flow</span>' +
     '<h2 class="b-display b-display-md">What changes <em>each month</em>.</h2>' +
@@ -10054,7 +10834,7 @@ function slBuildProposalHTML(ctx) {
 
   html += '<footer class="b-footer"><div class="b-footer-mantra"><em>You matter.</em></div>' +
     '<div class="b-footer-addr">Partners Mortgage \u00b7 1687 Eureka Road, Suite 100 \u00b7 Roseville, CA 95661' + (appState.loPhone ? ' \u00b7 ' + escHtml(appState.loPhone) : ' \u00b7 (916) 270-9088') + '</div>' +
-    '<div class="b-footer-fine">Payments shown for the new second loan are principal and interest only and exclude your existing first mortgage, taxes, and insurance unless labeled. HELOC rates are variable; the payment can increase if the rate rises, up to the caps shown. Closing costs and cash to you are estimates based on the fee schedule entered and are not a Loan Estimate or a commitment to lend. Qualification is subject to credit approval, appraisal, and investor guidelines. Partners Mortgage NMLS #1561525. Equal Housing Lender.</div></footer>';
+    '<div class="b-footer-fine">Payments shown for the new second loan are principal and interest only and exclude your existing first mortgage, taxes, and insurance unless labeled. HELOC rates are variable; the payment can increase if the rate rises, up to the caps shown. Closing costs and cash to or from you at closing are estimates based on the fee schedule entered and are not a Loan Estimate or a commitment to lend. Qualification is subject to credit approval, appraisal, and investor guidelines. Partners Mortgage NMLS #1561525. Equal Housing Lender.</div></footer>';
   html += '</body></html>';
   return html;
 }
